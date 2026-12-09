@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusKart — Verified Student Marketplace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neo': '4px 4px 0px 0px #0f172a',
+                        'neo-sm': '2px 2px 0px 0px #0f172a',
+                        'neo-hover': '6px 6px 0px 0px #0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b-2 border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                
+                <!-- Brand & Verified Badge -->
+                <div class="flex items-center justify-between md:justify-start gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 border-2 border-slate-900 shadow-neo-sm flex items-center justify-center text-white font-black text-lg">
+                            CK
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xl font-black tracking-tight text-slate-900">CampusKart</span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-700">
+                                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    Verified .edu Students Only
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Post Button -->
+                    <button onclick="openPostModal()" class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm border-2 border-slate-900 shadow-neo-sm active:translate-y-0.5 transition">
+                        <span>+ Post</span>
+                    </button>
+                </div>
+
+                <!-- Live Search Bar & Desktop Post Button -->
+                <div class="flex items-center gap-3 flex-1 md:max-w-xl lg:max-w-2xl md:justify-end">
+                    <div class="relative flex-1">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                            <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            oninput="renderListings()"
+                            placeholder="Search calculators, textbooks, keyboards, services..." 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-900 text-sm font-medium placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 transition"
+                        >
+                    </div>
+                    <button onclick="openPostModal()" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm border-2 border-slate-900 shadow-neo-sm hover:shadow-neo active:translate-y-0.5 transition whitespace-nowrap">
+                        <span>+ Post Listing</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Hero / Quick Value Strip -->
+        <section class="mb-8 rounded-2xl bg-indigo-600 text-white border-2 border-slate-900 shadow-neo p-5 sm:p-7 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-800/80 border border-indigo-400 text-xs font-bold uppercase tracking-wider mb-3">
+                        <span>🎓 Built for Campus Life</span>
+                        <span>•</span>
+                        <span id="liveCountBadge">6 Live Listings</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight">
+                        Buy, Rent, or Swap on Campus.<br class="hidden sm:inline"> Zero Delivery Fees. Cafe Handoffs Only.
+                    </h1>
+                </div>
+                <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm font-bold">
+                    <div class="px-3.5 py-2 rounded-xl bg-white text-slate-900 border-2 border-slate-900 shadow-neo-sm">
+                        ☕ Meet Between Classes
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-emerald-300 text-slate-900 border-2 border-slate-900 shadow-neo-sm">
+                        🛡️ Zero Outsider Scams
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Category Filter Pills -->
+        <section class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div id="filterContainer" class="flex flex-wrap items-center gap-2">
+                <!-- Filter buttons injected by JS for clean active state management -->
+            </div>
+            <p id="resultsCounter" class="text-sm font-semibold text-slate-500">
+                Showing 6 items
+            </p>
+        </section>
+
+        <!-- Marketplace Listing Grid -->
+        <section id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards dynamically rendered via JavaScript -->
+        </section>
+
+        <!-- Empty State (shown when search/filter yields 0 results) -->
+        <section id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-white border-2 border-dashed border-slate-300">
+            <div class="text-4xl mb-3">🔍</div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1">No campus listings found</h3>
+            <p class="text-sm text-slate-500 mb-4">Try a different keyword, switch categories, or post what you're selling.</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition">
+                Reset Filters
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 border-t-2 border-slate-900 bg-white py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-slate-500">
+            <span>CampusKart — Dynamic Student Marketplace Prototype</span>
+            <span>Verified .edu Access • Zero Shipping Fees • Campus Safe Zones</span>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: BOOK HANDOFF MODAL                -->
+    <!-- ========================================== -->
+    <div id="handoffModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white w-full max-w-md rounded-2xl border-2 border-slate-900 shadow-neo overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-indigo-50 border-b-2 border-slate-900 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-black text-slate-900">Book Campus Handoff</h2>
+                    <p id="handoffItemTitle" class="text-xs font-bold text-indigo-700 mt-0.5 truncate max-w-[280px]"></p>
+                </div>
+                <button onclick="closeHandoffModal()" class="w-8 h-8 rounded-lg bg-white border-2 border-slate-900 font-black text-slate-700 hover:bg-slate-100 flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Booking Form View -->
+            <form id="handoffForm" onsubmit="confirmHandoff(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                        1. Select Campus Meetup Spot
+                    </label>
+                    <select id="handoffSpot" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-semibold focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500">
+                        <option value="Campus Cafe">☕ Campus Cafe (Main Seating)</option>
+                        <option value="Library Lawn">🌳 Library Lawn</option>
+                        <option value="Main Gate">🚪 Main Gate</option>
+                        <option value="Science Block">🧪 Science Block Lobby</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                        2. Choose Time Slot Between Classes
+                    </label>
+                    <select id="handoffTime" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-semibold focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500">
+                        <option value="11:00 AM Break">11:00 AM Break</option>
+                        <option value="12:30 PM Break" selected>12:30 PM Lunch Break</option>
+                        <option value="2:00 PM">2:00 PM (After Lecture)</option>
+                        <option value="4:15 PM">4:15 PM (Before Going Home)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                        3. Quick Message to Seller (Optional)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="handoffNote" 
+                        placeholder="e.g., Wearing a black hoodie, bringing exact cash!"
+                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-medium focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500"
+                    >
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="button" onclick="closeHandoffModal()" class="flex-1 py-2.5 rounded-xl border-2 border-slate-900 font-bold text-sm text-slate-700 hover:bg-slate-100 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 border-2 border-slate-900 shadow-neo-sm font-extrabold text-sm text-slate-900 transition">
+                        Confirm Handoff
+                    </button>
+                </div>
+            </form>
+
+            <!-- Confirmation View (hidden until submitted) -->
+            <div id="handoffSuccess" class="hidden p-6 text-center space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 border-2 border-slate-900 flex items-center justify-center text-2xl">
+                    ✅
+                </div>
+                <h3 class="text-xl font-black text-slate-900">Handoff Requested!</h3>
+                <p id="handoffSuccessDetails" class="text-sm font-medium text-slate-600"></p>
+                <div class="pt-2">
+                    <button onclick="closeHandoffModal()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition">
+                        Back to Marketplace
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: + POST LISTING MODAL              -->
+    <!-- ========================================== -->
+    <div id="postModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white w-full max-w-md rounded-2xl border-2 border-slate-900 shadow-neo overflow-hidden">
+            <div class="px-5 py-4 bg-amber-100 border-b-2 border-slate-900 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-black text-slate-900">Post a Campus Listing</h2>
+                    <p class="text-xs font-bold text-slate-700">Goes live immediately for verified students</p>
+                </div>
+                <button onclick="closePostModal()" class="w-8 h-8 rounded-lg bg-white border-2 border-slate-900 font-black text-slate-700 hover:bg-slate-100 flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <form id="postForm" onsubmit="submitNewListing(event)" class="p-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Item / Service Title</label>
+                    <input type="text" id="postTitle" required placeholder="e.g., Physics Lab Manual or Logitech Mouse" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-medium focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Listing Type</label>
+                        <select id="postType" required class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-semibold focus:outline-none focus:bg-white">
+                            <option value="Buy">Buy</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Swap">Swap</option>
+                            <option value="Services">Services</option>
+                            <option value="Urgent Drops">Urgent Drops</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Price (in Rs.)</label>
+                        <input type="text" id="postPrice" required placeholder="e.g., Rs. 1,200" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-semibold focus:outline-none focus:bg-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Meetup Spot</label>
+                        <select id="postMeetup" required class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-semibold focus:outline-none focus:bg-white">
+                            <option value="Campus Cafe">Campus Cafe</option>
+                            <option value="Library Lawn">Library Lawn</option>
+                            <option value="Main Gate">Main Gate</option>
+                            <option value="Science Block">Science Block</option>
+                            <option value="Online / Cafe">Online / Cafe</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Your Name & Batch</label>
+                        <input type="text" id="postSeller" required placeholder="e.g., Hamza (CS '27)" class="w-full px-3 py-2 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm font-medium focus:outline-none focus:bg-white">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="button" onclick="closePostModal()" class="flex-1 py-2.5 rounded-xl border-2 border-slate-900 font-bold text-sm text-slate-700 hover:bg-slate-100 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 border-2 border-slate-900 shadow-neo-sm font-extrabold text-sm text-slate-900 transition">
+                        Publish Live
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white border-2 border-slate-700 shadow-neo text-sm font-bold flex items-center gap-2">
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA STORE: INITIAL CAMPUS LISTINGS
+        // ==========================================
+        const categories = ['All', 'Buy', 'Rent', 'Swap', 'Services', 'Urgent Drops'];
+        let activeCategory = 'All';
+        let selectedListingId = null;
+
+        let listings = [
+            {
+                id: 1,
+                title: 'Casio fx-991EX Scientific Calculator',
+                type: 'Rent',
+                price: 'Rs. 150 / day',
+                meetup: 'Campus Cafe',
+                seller: "Zainab A. (CS '26)",
+                trustBadge: 'Saved My Midterm',
+                bannerBg: 'bg-indigo-100',
+                icon: '🧮',
+                urgentTag: null,
+                handoffRequested: false
+            },
+            {
+                id: 2,
+                title: 'Calculus & Analytical Geometry Textbook',
+                type: 'Buy',
+                price: 'Rs. 850',
+                meetup: 'Library Lawn',
+                seller: "Bilal K. (SE '25)",
+                trustBadge: 'Zero Haggling',
+                bannerBg: 'bg-emerald-100',
+                icon: '📚',
+                urgentTag: null,
+                handoffRequested: false
+            },
+            {
+                id: 3,
+                title: 'Mechanical Gaming Keyboard (60% RGB)',
+                type: 'Urgent Drops',
+                price: 'Rs. 4,200',
+                meetup: 'Main Gate',
+                seller: "Daniyal R. (BBA '25)",
+                trustBadge: 'Showed Up On Time',
+                bannerBg: 'bg-rose-100',
+                icon: '⌨️',
+                urgentTag: '⏳ Ends Today',
+                handoffRequested: false
+            },
+            {
+                id: 4,
+                title: 'PPT & Canva Presentation Polish',
+                type: 'Services',
+                price: 'Rs. 350',
+                meetup: 'Online / Cafe',
+                seller: "Ayesha M. (Design '27)",
+                trustBadge: 'Fast Delivery',
+                bannerBg: 'bg-amber-100',
+                icon: '🎨',
+                urgentTag: null,
+                handoffRequested: false
+            },
+            {
+                id: 5,
+                title: 'White Lab Coat (Size M — Clean)',
+                type: 'Swap',
+                price: 'Power Bank or Rs. 500',
+                meetup: 'Science Block',
+                seller: "Usman T. (Bio '26)",
+                trustBadge: 'Zero Haggling',
+                bannerBg: 'bg-sky-100',
+                icon: '🥼',
+                urgentTag: null,
+                handoffRequested: false
+            },
+            {
+                id: 6,
+                title: 'Anker Soundcore Wireless Earbuds',
+                type: 'Buy',
+                price: 'Rs. 2,800',
+                meetup: 'Campus Cafe',
+                seller: "Hira S. (EE '26)",
+                trustBadge: 'Showed Up On Time',
+                bannerBg: 'bg-violet-100',
+                icon: '🎧',
+                urgentTag: null,
+                handoffRequested: false
+            }
+        ];
+
+        // Helper: Badge styling by listing type
+        function getTypeBadgeClasses(type) {
+            switch (type) {
+                case 'Buy': return 'bg-indigo-600 text-white';
+                case 'Rent': return 'bg-emerald-500 text-slate-900';
+                case 'Swap': return 'bg-sky-400 text-slate-900';
+                case 'Services': return 'bg-amber-400 text-slate-900';
+                case 'Urgent Drops': return 'bg-rose-500 text-white';
+                default: return 'bg-slate-800 text-white';
+            }
+        }
+
+        // Helper: Pick an icon for newly posted listings
+        function getIconForType(type) {
+            const map = {
+                'Buy': '🛍️',
+                'Rent': '⏱️',
+                'Swap': '🔄',
+                'Services': '⚡',
+                'Urgent Drops': '🔥'
+            };
+            return map[type] || '📦';
+        }
+
+        // ==========================================
+        // RENDER FILTER PILLS
+        // ==========================================
+        function renderFilters() {
+            const container = document.getElementById('filterContainer');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                const classes = isActive
+                    ? 'bg-slate-900 text-white shadow-neo-sm'
+                    : 'bg-white text-slate-800 hover:bg-slate-100';
+                return `
+                    <button 
+                        onclick="setCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-900 transition ${classes}"
+                    >
+                        ${cat === 'Urgent Drops' ? '🔥 ' : ''}${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderFilters();
+            renderListings();
+        }
+
+        function resetFilters() {
+            activeCategory = 'All';
+            document.getElementById('searchInput').value = '';
+            renderFilters();
+            renderListings();
+        }
+
+        // ==========================================
+        // RENDER LISTINGS GRID
+        // ==========================================
+        function renderListings() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const grid = document.getElementById('listingsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const counter = document.getElementById('resultsCounter');
+            const liveBadge = document.getElementById('liveCountBadge');
+
+            liveBadge.textContent = `${listings.length} Live Listings`;
+
+            const filtered = listings.filter(item => {
+                const matchesCategory = activeCategory === 'All' || item.type === activeCategory;
+                const matchesSearch =
+                    item.title.toLowerCase().includes(query) ||
+                    item.type.toLowerCase().includes(query) ||
+                    item.meetup.toLowerCase().includes(query) ||
+                    item.seller.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            counter.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-2xl border-2 border-slate-900 shadow-neo hover:shadow-neo-hover hover:-translate-y-0.5 transition flex flex-col overflow-hidden">
+                    <!-- Visual Illustrated Banner -->
+                    <div class="relative h-36 ${item.bannerBg} border-b-2 border-slate-900 flex items-center justify-center p-4">
+                        <span class="text-6xl select-none drop-shadow-xs">${item.icon}</span>
+                        
+                        <!-- Type Badge (Top Left) -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-black border-2 border-slate-900 ${getTypeBadgeClasses(item.type)}">
+                            ${item.type}
+                        </span>
+
+                        <!-- Urgent Countdown Tag (Top Right) -->
+                        ${item.urgentTag ? `
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-black bg-slate-900 text-amber-300 border border-slate-900 animate-pulse">
+                                ${item.urgentTag}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                                    ${item.title}
+                                </h3>
+                            </div>
+
+                            <!-- Price -->
+                            <p class="text-xl font-black text-indigo-700 mb-3">
+                                ${item.price}
+                            </p>
+
+                            <!-- Meetup Location & Trust Badge -->
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700">
+                                    📍 ${item.meetup}
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-xs font-bold text-emerald-800">
+                                    ⭐ ${item.trustBadge}
+                                </span>
+                            </div>
+
+                            <!-- Seller Info -->
+                            <p class="text-xs font-semibold text-slate-500">
+                                Listed by <span class="text-slate-800 font-bold">${item.seller}</span>
+                            </p>
+                        </div>
+
+                        <!-- Action Button -->
+                        ${item.handoffRequested ? `
+                            <button disabled class="w-full py-2.5 px-4 rounded-xl bg-emerald-100 text-emerald-900 border-2 border-emerald-700 font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-default">
+                                <span>✅ Handoff Requested</span>
+                            </button>
+                        ` : `
+                            <button onclick="openHandoffModal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white border-2 border-slate-900 font-extrabold text-sm transition active:translate-y-0.5">
+                                Book Handoff →
+                            </button>
+                        `}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==========================================
+        // HANDOFF MODAL LOGIC
+        // ==========================================
+        function openHandoffModal(id) {
+            const item = listings.find(l => l.id === id);
+            if (!item) return;
+
+            selectedListingId = id;
+            document.getElementById('handoffItemTitle').textContent = `${item.title} (${item.price})`;
+            document.getElementById('handoffSpot').value = ['Campus Cafe', 'Library Lawn', 'Main Gate', 'Science Block'].includes(item.meetup) ? item.meetup : 'Campus Cafe';
+            document.getElementById('handoffNote').value = '';
+
+            document.getElementById('handoffForm').classList.remove('hidden');
+            document.getElementById('handoffSuccess').classList.add('hidden');
+            document.getElementById('handoffModal').classList.remove('hidden');
+        }
+
+        function closeHandoffModal() {
+            document.getElementById('handoffModal').classList.add('hidden');
+            selectedListingId = null;
+        }
+
+        function confirmHandoff(event) {
+            event.preventDefault();
+            const spot = document.getElementById('handoffSpot').value;
+            const time = document.getElementById('handoffTime').value;
+            const item = listings.find(l => l.id === selectedListingId);
+
+            if (item) {
+                item.handoffRequested = true;
+                document.getElementById('handoffSuccessDetails').textContent =
+                    `Meet ${item.seller} at ${spot} during the ${time} slot. Zero delivery fees!`;
+                document.getElementById('handoffForm').classList.add('hidden');
+                document.getElementById('handoffSuccess').classList.remove('hidden');
+                renderListings();
+                showToast(`Handoff booked at ${spot} (${time})`);
+            }
+        }
+
+        // ==========================================
+        // + POST LISTING MODAL LOGIC
+        // ==========================================
+        function openPostModal() {
+            document.getElementById('postForm').reset();
+            document.getElementById('postModal').classList.remove('hidden');
+        }
+
+        function closePostModal() {
+            document.getElementById('postModal').classList.add('hidden');
+        }
+
+        function submitNewListing(event) {
+            event.preventDefault();
+            const title = document.getElementById('postTitle').value.trim();
+            const type = document.getElementById('postType').value;
+            let price = document.getElementById('postPrice').value.trim();
+            const meetup = document.getElementById('postMeetup').value;
+            const seller = document.getElementById('postSeller').value.trim();
+
+            if (!price.toLowerCase().startsWith('rs')) {
+                price = `Rs. ${price}`;
+            }
+
+            const newListing = {
+                id: Date.now(),
+                title,
+                type,
+                price,
+                meetup,
+                seller,
+                trustBadge: 'Verified Student',
+                bannerBg: 'bg-indigo-100',
+                icon: getIconForType(type),
+                urgentTag: type === 'Urgent Drops' ? '🔥 Just Dropped' : null,
+                handoffRequested: false
+            };
+
+            // Prepend directly onto the live marketplace grid
+            listings.unshift(newListing);
+            activeCategory = 'All';
+            document.getElementById('searchInput').value = '';
+            closePostModal();
+            renderFilters();
+            renderListings();
+            showToast('Listing published live on CampusKart!');
+        }
+
+        // ==========================================
+        // TOAST NOTIFICATION
+        // ==========================================
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            renderFilters();
+            renderListings();
+        };
+    </script>
+</body>
+</html>
