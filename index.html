@@ -1,36 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CAMPUSKART — Verified .edu Student Marketplace</title>
+  <title>CAMPUSKART — CS &amp; DSIT Verified Student Marketplace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     /* ============================================================
-       DESIGN TOKENS — EDITORIAL MARKETPLACE PALETTE
+       DESIGN TOKENS — HARDWARE EDITORIAL LIGHT & DEV DARK MODE
        ============================================================ */
     :root {
-      --bg-page: #FFFFFF;
-      --bg-surface: #F6F6F3;
-      --bg-hover: #EFEFEB;
-      --border: #E4E4DF;
-      --border-strong: #C9C9C2;
-      --ink: #111111;
-      --ink-muted: #63635E;
-      --ink-subtle: #8C8C86;
-      --accent-urgent: #E8451E;
-      --accent-verified: #15803D;
-      --accent-verified-bg: #ECFDF3;
-      --accent-urgent-bg: #FEF2F0;
-      --radius-sm: 4px;
-      --radius-md: 6px;
+      --bg-page: #F6F6F2;
+      --bg-card: #FFFFFF;
+      --bg-surface: #EFEFE9;
+      --bg-glass: rgba(246, 246, 242, 0.84);
+      --bg-pill-glass: rgba(255, 255, 255, 0.88);
+      --border: #E2E2DC;
+      --border-strong: #C8C8C0;
+      --ink: #101012;
+      --ink-muted: #5A5A60;
+      --ink-subtle: #86868C;
+      --btn-bg: #101012;
+      --btn-ink: #FFFFFF;
+      --accent-orange: #FF4D1C;
+      --accent-orange-bg: rgba(255, 77, 28, 0.1);
+      --accent-green: #16A34A;
+      --accent-green-bg: rgba(22, 163, 74, 0.1);
+      --shadow-sm: 0 1px 2px rgba(16, 16, 18, 0.04);
+      --shadow-md: 0 12px 32px rgba(16, 16, 18, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
       --radius-pill: 999px;
-      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --header-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B0B0D;
+      --bg-card: #141418;
+      --bg-surface: #1B1B21;
+      --bg-glass: rgba(11, 11, 13, 0.84);
+      --bg-pill-glass: rgba(20, 20, 24, 0.86);
+      --border: #26262E;
+      --border-strong: #3A3A46;
+      --ink: #F4F4F6;
+      --ink-muted: #A1A1AA;
+      --ink-subtle: #71717A;
+      --btn-bg: #F4F4F6;
+      --btn-ink: #0B0B0D;
+      --accent-orange: #FF5A2B;
+      --accent-orange-bg: rgba(255, 90, 43, 0.16);
+      --accent-green: #22C55E;
+      --accent-green-bg: rgba(34, 197, 94, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after {
@@ -51,33 +79,24 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
 
     /* ============================================================
-       HEADER (64px STICKY MINIMAL)
+       1. GLASSMORPHIC 64PX STICKY HEADER
        ============================================================ */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 45;
       height: var(--header-h);
-      background: var(--bg-page);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -89,94 +108,97 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .brand-wordmark {
       font-family: var(--font-display);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 18px;
       letter-spacing: -0.04em;
-      color: var(--ink);
     }
 
-    .brand-edu {
+    .brand-edition {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      color: var(--accent-verified);
-      background: var(--accent-verified-bg);
-      border: 1px solid rgba(21, 128, 61, 0.22);
-      padding: 2px 6px;
-      border-radius: var(--radius-sm);
+      letter-spacing: 0.06em;
+      color: var(--accent-green);
+      background: var(--accent-green-bg);
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      padding: 3px 7px;
+      border-radius: 4px;
     }
 
-    /* Search Bar */
+    /* Search Bar with '/' Shortcut */
     .header-search {
       flex: 1;
-      max-width: 520px;
+      max-width: 480px;
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .header-search svg {
+    .header-search .search-icon {
       position: absolute;
       left: 12px;
-      width: 16px;
-      height: 16px;
-      color: var(--ink-muted);
+      width: 15px;
+      height: 15px;
+      color: var(--ink-subtle);
       pointer-events: none;
     }
 
     .header-search input {
       width: 100%;
       height: 38px;
-      padding: 0 34px 0 36px;
-      background: var(--bg-surface);
+      padding: 0 42px 0 36px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       font-size: 13.5px;
-      color: var(--ink);
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .header-search input::placeholder {
-      color: var(--ink-subtle);
-    }
+    .header-search input::placeholder { color: var(--ink-subtle); }
 
     .header-search input:focus {
       outline: none;
-      background: var(--bg-page);
       border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(16, 16, 18, 0.08);
     }
 
-    .search-clear {
+    .kbd-hint {
       position: absolute;
-      right: 8px;
-      width: 22px;
-      height: 22px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-muted);
-      border-radius: 50%;
-    }
-
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    .search-clear:hover {
-      background: var(--bg-hover);
-      color: var(--ink);
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      pointer-events: none;
     }
 
     /* Header Actions */
@@ -187,37 +209,33 @@
       flex-shrink: 0;
     }
 
-    .icon-action-btn {
-      position: relative;
+    .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       height: 36px;
       padding: 0 10px;
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
       transition: background 0.15s, border-color 0.15s;
     }
 
-    .icon-action-btn:hover {
-      background: var(--bg-surface);
+    .icon-btn:hover {
+      background: var(--bg-card);
       border-color: var(--border);
     }
 
-    .icon-action-btn svg {
-      width: 17px;
-      height: 17px;
-    }
+    .icon-btn svg { width: 16px; height: 16px; }
 
-    .count-pill {
+    .badge-count {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 600;
-      min-width: 18px;
-      height: 18px;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
       padding: 0 5px;
       border-radius: var(--radius-pill);
       background: var(--bg-surface);
@@ -225,13 +243,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink);
     }
 
-    .count-pill.has-items {
-      background: var(--ink);
+    .badge-count.active {
+      background: var(--accent-orange);
       color: #FFFFFF;
-      border-color: var(--ink);
+      border-color: var(--accent-orange);
     }
 
     .btn-primary {
@@ -241,9 +258,9 @@
       gap: 6px;
       height: 36px;
       padding: 0 14px;
-      background: var(--ink);
-      color: #FFFFFF;
-      border-radius: var(--radius-md);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-radius: var(--radius-sm);
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 700;
@@ -251,13 +268,8 @@
       transition: opacity 0.15s, transform 0.1s;
     }
 
-    .btn-primary:hover {
-      opacity: 0.88;
-    }
-
-    .btn-primary:active {
-      transform: translateY(1px);
-    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-primary:active { transform: translateY(1px); }
 
     .btn-secondary {
       display: inline-flex;
@@ -265,11 +277,11 @@
       justify-content: center;
       gap: 6px;
       height: 36px;
-      padding: 0 14px;
-      background: var(--bg-page);
+      padding: 0 13px;
+      background: var(--bg-card);
       color: var(--ink);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 600;
       transition: background 0.15s, border-color 0.15s;
@@ -280,40 +292,108 @@
       border-color: var(--ink);
     }
 
-    .verified-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 10px;
-      border-left: 1px solid var(--border);
-      margin-left: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent-verified);
+    /* ============================================================
+       2. LIVE UTILITY STRIP (COUNTDOWN + STATS + COHORTS)
+       ============================================================ */
+    .utility-strip {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
     }
 
-    .verified-dot {
+    .utility-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-orange-bg);
+      border: 1px solid rgba(255, 77, 28, 0.28);
+      color: var(--accent-orange);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-verified);
-      flex-shrink: 0;
+      background: var(--accent-orange);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .utility-stats {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .utility-stats b { color: var(--ink); font-weight: 600; }
+
+    .cohort-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cohort-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--ink-muted);
+      transition: all 0.15s;
+    }
+
+    .cohort-pill:hover { border-color: var(--ink); color: var(--ink); }
+
+    .cohort-pill.active {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: var(--btn-bg);
     }
 
     /* ============================================================
-       CATEGORY & DEAL-TYPE BAR
+       3. CATEGORY TABS & DEAL TYPE BAR
        ============================================================ */
-    .subnav-bar {
+    .cat-bar {
       background: var(--bg-page);
       border-bottom: 1px solid var(--border);
     }
 
-    .subnav-inner {
+    .cat-inner {
       max-width: 1440px;
       margin: 0 auto;
       padding: 0 24px;
-      min-height: 46px;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -322,32 +402,28 @@
       scrollbar-width: none;
     }
 
-    .subnav-inner::-webkit-scrollbar {
-      display: none;
-    }
+    .cat-inner::-webkit-scrollbar { display: none; }
 
-    .category-tabs {
+    .cat-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       flex-shrink: 0;
     }
 
     .cat-tab {
       position: relative;
-      height: 46px;
-      padding: 0 12px;
+      height: 48px;
+      padding: 0 13px;
       font-family: var(--font-display);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-muted);
       white-space: nowrap;
       transition: color 0.15s;
     }
 
-    .cat-tab:hover {
-      color: var(--ink);
-    }
+    .cat-tab:hover { color: var(--ink); }
 
     .cat-tab.active {
       color: var(--ink);
@@ -357,222 +433,140 @@
     .cat-tab.active::after {
       content: '';
       position: absolute;
-      left: 12px;
-      right: 12px;
+      left: 13px;
+      right: 13px;
       bottom: 0;
       height: 2px;
       background: var(--ink);
     }
 
-    .quick-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .deal-segment {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      gap: 2px;
       flex-shrink: 0;
     }
 
-    .quick-pill {
+    .deal-btn {
       height: 28px;
       padding: 0 11px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--bg-page);
+      border-radius: 4px;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-muted);
-      white-space: nowrap;
       transition: all 0.15s;
     }
 
-    .quick-pill:hover {
-      border-color: var(--ink);
+    .deal-btn:hover { color: var(--ink); }
+
+    .deal-btn.active {
+      background: var(--bg-card);
       color: var(--ink);
-    }
-
-    .quick-pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .quick-pill.urgent-pill {
-      color: var(--accent-urgent);
-      border-color: rgba(232, 69, 30, 0.35);
-    }
-
-    .quick-pill.urgent-pill:hover {
-      border-color: var(--accent-urgent);
-      background: var(--accent-urgent-bg);
-    }
-
-    .quick-pill.urgent-pill.active {
-      background: var(--accent-urgent);
-      border-color: var(--accent-urgent);
-      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
     }
 
     /* ============================================================
-       THIN 1-LINE CAMPUS UTILITY TICKER
-       ============================================================ */
-    .utility-ticker {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .utility-ticker-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 8px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .ticker-text {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .ticker-sep {
-      color: var(--border-strong);
-    }
-
-    .ticker-link {
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      white-space: nowrap;
-    }
-
-    .ticker-link:hover {
-      color: var(--accent-urgent);
-    }
-
-    /* ============================================================
-       MAIN 2-COLUMN WORKSPACE
+       4. MAIN WORKSPACE (STICKY SIDEBAR + 4:3 PRODUCT GRID)
        ============================================================ */
     .workspace {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 24px 24px 48px;
+      padding: 24px 24px 56px;
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 32px;
+      grid-template-columns: 244px 1fr;
+      gap: 28px;
       align-items: start;
     }
 
-    /* Sticky Filter Sidebar */
     .filter-sidebar {
       position: sticky;
       top: calc(var(--header-h) + 20px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
-      padding-right: 16px;
-      border-right: 1px solid var(--border);
+      gap: 18px;
     }
 
-    .sidebar-header {
+    .sidebar-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .sidebar-title {
-      font-family: var(--font-display);
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--ink);
+      color: var(--ink-muted);
     }
 
-    .reset-link {
+    .reset-btn {
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink-muted);
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      color: var(--accent-orange);
     }
 
-    .reset-link:hover {
-      color: var(--ink);
-    }
+    .reset-btn:hover { text-decoration: underline; }
 
-    .filter-group {
+    .filter-block {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .filter-group:last-of-type {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .filter-label {
+    .filter-block-title {
       font-family: var(--font-display);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .filter-check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13px;
-      color: var(--ink-muted);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .check-row:hover {
-      color: var(--ink);
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--ink);
-      cursor: pointer;
-    }
-
-    .price-slider {
-      width: 100%;
-      accent-color: var(--ink);
-      cursor: pointer;
-    }
-
-    .price-readout {
+    .mono-val {
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
       color: var(--ink);
     }
 
-    /* Grid Top Bar */
-    .grid-column {
-      min-width: 0;
+    .range-slider {
+      width: 100%;
+      accent-color: var(--ink);
+      cursor: pointer;
     }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item:hover { color: var(--ink); }
+    .check-item input { width: 15px; height: 15px; accent-color: var(--ink); cursor: pointer; }
+
+    /* Grid Topbar */
+    .grid-col { min-width: 0; }
 
     .grid-topbar {
       display: flex;
@@ -588,31 +582,27 @@
       gap: 10px;
     }
 
-    .mobile-filter-btn {
+    .mobile-filter-toggle {
       display: none;
       align-items: center;
       gap: 6px;
       height: 34px;
       padding: 0 12px;
+      background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       font-size: 12.5px;
       font-weight: 600;
-      background: var(--bg-page);
     }
 
-    .results-count {
+    .results-text {
       font-size: 13px;
-      font-weight: 500;
       color: var(--ink-muted);
     }
 
-    .results-count strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .results-text b { color: var(--ink); font-family: var(--font-mono); }
 
-    .sort-wrap {
+    .sort-box {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -623,44 +613,46 @@
     .sort-select {
       height: 34px;
       padding: 0 28px 0 10px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--bg-page);
+      border-radius: var(--radius-sm);
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--ink);
       cursor: pointer;
-    }
-
-    .sort-select:focus {
-      outline: none;
-      border-color: var(--ink);
     }
 
     /* ============================================================
-       PRODUCT GRID & EDITORIAL CARDS
+       TACTILE 4:3 PRODUCT CARDS
        ============================================================ */
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      group: true;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
 
     .card-media {
       position: relative;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
       overflow: hidden;
-      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .card-media img {
@@ -668,172 +660,209 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .product-card:hover .card-media img {
-      transform: scale(1.03);
-    }
+    .product-card:hover .card-media img { transform: scale(1.05); }
 
-    .card-badge {
+    .card-top-badges {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      padding: 3px 7px;
+      top: 10px;
+      left: 10px;
+      right: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .glass-pill {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.04em;
       text-transform: uppercase;
-      border-radius: 3px;
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .card-badge.urgent {
-      background: var(--accent-urgent);
-      color: #FFFFFF;
-    }
-
-    .card-badge.rent {
-      background: #111111;
-      color: #FFFFFF;
-    }
-
-    .card-badge.swap {
-      background: #FFFFFF;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--bg-pill-glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
       color: var(--ink);
-      border: 1px solid var(--ink);
     }
 
-    .card-badge.service {
-      background: var(--bg-surface);
+    .glass-pill.urgent {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-pill-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .heart-btn:hover { transform: scale(1.1); }
+    .heart-btn.saved { color: var(--accent-orange); border-color: rgba(255, 77, 28, 0.4); }
+    .heart-btn svg { width: 15px; height: 15px; }
+
+    /* Hover Reveal Action Bar */
+    .card-hover-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .product-card:hover .card-hover-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hover-action-btn {
+      height: 32px;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .hover-action-btn.inspect {
+      background: var(--bg-pill-glass);
       color: var(--ink);
       border: 1px solid var(--border-strong);
     }
 
-    .save-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      transition: background 0.15s, transform 0.12s;
+    .hover-action-btn.book {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
     }
 
-    .save-btn:hover {
-      background: #FFFFFF;
-      transform: scale(1.06);
-    }
-
-    .save-btn.saved {
-      color: var(--accent-urgent);
-      border-color: rgba(232, 69, 30, 0.3);
-    }
-
-    .save-btn svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .card-info {
+    .card-body {
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 8px;
+      flex: 1;
     }
 
     .card-price-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
     .card-price {
       font-family: var(--font-mono);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--ink);
       letter-spacing: -0.02em;
     }
 
-    .card-booked-tag {
+    .card-cond {
       font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--accent-verified);
-      text-transform: uppercase;
-    }
-
-    .card-title {
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-meta {
-      font-size: 12px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-seller {
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--ink-subtle);
     }
 
-    .card-seller span {
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .seller-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .verified-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .seller-name {
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Empty State */
+    .cohort-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .zone-label {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
-      padding: 64px 24px;
+      padding: 56px 24px;
       text-align: center;
+      background: var(--bg-card);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
-      background: var(--bg-surface);
-    }
-
-    .empty-state h3 {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .empty-state p {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
     }
 
     /* ============================================================
-       SAFE ON-CAMPUS HANDOFF ZONES TABLE & FOOTER
+       5. VERIFIED ON-CAMPUS HANDOFF ZONES TABLE & FOOTER
        ============================================================ */
     .zones-section {
       border-top: 1px solid var(--border);
-      background: var(--bg-surface);
+      background: var(--bg-card);
       padding: 48px 24px;
     }
 
@@ -842,11 +871,11 @@
       margin: 0 auto;
     }
 
-    .zones-header {
+    .zones-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
@@ -854,32 +883,25 @@
     .zones-kicker {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-verified);
-      margin-bottom: 6px;
+      color: var(--accent-green);
+      margin-bottom: 4px;
     }
 
     .zones-title {
       font-family: var(--font-display);
       font-size: 22px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.03em;
     }
 
-    .zones-note {
-      font-size: 13px;
-      color: var(--ink-muted);
-      max-width: 520px;
-    }
-
     .table-wrap {
-      width: 100%;
       overflow-x: auto;
-      background: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      background: var(--bg-page);
     }
 
     .zones-table {
@@ -890,8 +912,8 @@
     }
 
     .zones-table th {
-      font-family: var(--font-display);
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -904,22 +926,15 @@
     .zones-table td {
       padding: 13px 16px;
       border-bottom: 1px solid var(--border);
-      color: var(--ink);
     }
 
-    .zones-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .zones-table .mono-cell {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-    }
+    .zones-table tbody tr:last-child td { border-bottom: none; }
+    .zones-table .mono { font-family: var(--font-mono); font-size: 12px; }
 
     .site-footer {
       border-top: 1px solid var(--border);
       background: var(--bg-page);
-      padding: 24px;
+      padding: 22px 24px;
     }
 
     .footer-inner {
@@ -941,271 +956,158 @@
       flex-wrap: wrap;
     }
 
-    .footer-links a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
 
     /* ============================================================
-       MODALS & SLIDE-OVER DRAWERS
+       6. MODALS & SLIDE-OVER DRAWERS
        ============================================================ */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(17, 17, 17, 0.52);
+      background: rgba(11, 11, 13, 0.62);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .overlay.open {
-      display: flex;
-    }
+    .overlay.open { display: flex; }
 
-    /* Split-Pane Product Detail Modal */
-    .detail-modal {
+    .inspector-modal {
       width: 100%;
-      max-width: 960px;
-      max-height: 90vh;
-      background: var(--bg-page);
+      max-width: 980px;
+      max-height: 92vh;
+      background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       display: grid;
-      grid-template-columns: 1fr 1.08fr;
+      grid-template-columns: 1.02fr 1fr;
       overflow: hidden;
       position: relative;
+      box-shadow: var(--shadow-md);
     }
 
     .modal-close {
       position: absolute;
       top: 14px;
       right: 14px;
-      z-index: 5;
+      z-index: 10;
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
       color: var(--ink);
     }
 
-    .modal-close:hover {
-      background: var(--bg-surface);
-      border-color: var(--ink);
-    }
+    .modal-close:hover { background: var(--bg-surface); }
 
-    .detail-media {
+    .inspector-left {
       background: var(--bg-surface);
       border-right: 1px solid var(--border);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 360px;
-      max-height: 90vh;
-      overflow: hidden;
-      position: relative;
+      flex-direction: column;
+      overflow-y: auto;
     }
 
-    .detail-media img {
+    .inspector-photo-wrap {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .inspector-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .detail-body {
-      padding: 24px 26px;
-      overflow-y: auto;
-      max-height: 90vh;
+    .inspector-specs-box {
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .detail-top-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .detail-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 3px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-    }
-
-    .detail-tag.urgent {
-      background: var(--accent-urgent);
-      color: #FFFFFF;
-      border-color: var(--accent-urgent);
-    }
-
-    .detail-title {
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      padding-right: 28px;
-    }
-
-    .detail-price {
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .detail-specs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-    }
-
-    .spec-item span {
-      display: block;
-      font-size: 11px;
-      color: var(--ink-subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .spec-item strong {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .detail-desc {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
-
-    /* Seller Card */
-    .seller-box {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .seller-box-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .seller-id {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .seller-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .trust-badges {
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .trust-badge {
+    .spec-chip {
+      font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--bg-surface);
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    /* Action Tabs inside Detail Modal */
-    .action-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .action-tab-btn {
-      padding: 10px 12px;
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-    }
-
-    .action-tab-btn.active {
       color: var(--ink);
-      border-bottom-color: var(--ink);
     }
 
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    .field-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .field-label {
-      display: block;
+    .trust-chip {
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border: 1px solid rgba(22, 163, 74, 0.25);
     }
+
+    .inspector-right {
+      padding: 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-surface);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .modal-tab-btn {
+      height: 34px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .modal-tab-btn.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal-panel { display: none; flex-direction: column; gap: 12px; }
+    .modal-panel.active { display: flex; }
+
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
 
     .field-input, .field-select, .field-textarea {
       width: 100%;
       padding: 9px 11px;
+      background: var(--bg-page);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background: var(--bg-page);
       font-size: 13px;
-      color: var(--ink);
     }
 
     .field-input:focus, .field-select:focus, .field-textarea:focus {
@@ -1213,31 +1115,41 @@
       border-color: var(--ink);
     }
 
-    /* Confirmed Handoff PIN Box */
-    .pin-confirmed-box {
-      padding: 14px;
-      background: var(--accent-verified-bg);
-      border: 1px solid rgba(21, 128, 61, 0.3);
-      border-radius: var(--radius-sm);
+    /* Digital Campus Handoff Pass Card */
+    .pass-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      gap: 14px;
+      align-items: center;
     }
 
-    .pin-code {
+    .pass-qr {
+      width: 84px;
+      height: 84px;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .pass-pin {
       font-family: var(--font-mono);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--accent-verified);
+      letter-spacing: 0.14em;
+      color: var(--accent-green);
     }
 
-    /* Mini Chat UI */
-    .chat-box {
-      height: 150px;
+    /* Chat Box */
+    .chat-log {
+      height: 165px;
       overflow-y: auto;
-      padding: 10px;
-      background: var(--bg-surface);
+      padding: 12px;
+      background: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       display: flex;
@@ -1245,136 +1157,104 @@
       gap: 8px;
     }
 
-    .chat-msg {
-      max-width: 82%;
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
+    .chat-bubble {
+      max-width: 84%;
+      padding: 8px 11px;
+      border-radius: 8px;
       font-size: 12.5px;
       line-height: 1.4;
     }
 
-    .chat-msg.buyer {
+    .chat-bubble.buyer {
       align-self: flex-end;
-      background: var(--ink);
-      color: #FFFFFF;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
     }
 
-    .chat-msg.seller {
+    .chat-bubble.seller {
       align-self: flex-start;
-      background: var(--bg-page);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--ink);
     }
 
-    .quick-offer-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .offer-chip {
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border: 1px solid var(--border-strong);
+    .offer-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
       border-radius: var(--radius-pill);
-      background: var(--bg-page);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
       color: var(--ink);
     }
 
-    .offer-chip:hover {
-      background: var(--bg-surface);
-      border-color: var(--ink);
-    }
+    .offer-btn:hover { border-color: var(--ink); }
 
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* Sell Item Modal */
+    /* Sell Gear Modal */
     .sell-modal {
       width: 100%;
       max-width: 560px;
-      max-height: 90vh;
-      background: var(--bg-page);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
+      max-height: 92vh;
       overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
       padding: 24px;
       position: relative;
     }
 
-    .sell-modal h2 {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .sell-modal-sub {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-    }
-
-    .upload-zone {
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface);
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
       padding: 14px;
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s;
     }
 
-    .upload-preview {
-      width: 60px;
-      height: 75px;
-      border-radius: 3px;
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent-orange); }
+
+    .drop-preview {
+      width: 72px;
+      height: 54px;
+      border-radius: 5px;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      background: var(--bg-page);
-      object-fit: cover;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-subtle);
+      display: grid;
+      place-items: center;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .upload-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .drop-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Slide-Over Drawer (Saved / Handoffs / Mobile Filters) */
+    /* Slide-over Drawers */
     .drawer-overlay {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(17, 17, 17, 0.45);
+      background: rgba(11, 11, 13, 0.55);
       display: none;
       justify-content: flex-end;
     }
 
-    .drawer-overlay.open {
-      display: flex;
-    }
+    .drawer-overlay.open { display: flex; }
 
     .drawer-panel {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       height: 100%;
-      background: var(--bg-page);
+      background: var(--bg-card);
       border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
     }
 
-    .drawer-header {
+    .drawer-head {
       padding: 18px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -1382,10 +1262,10 @@
       justify-content: space-between;
     }
 
-    .drawer-header h3 {
+    .drawer-head h3 {
       font-family: var(--font-display);
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .drawer-body {
@@ -1397,318 +1277,224 @@
       gap: 12px;
     }
 
-    .drawer-item {
-      display: flex;
-      gap: 12px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg-page);
-    }
-
-    .drawer-thumb {
-      width: 56px;
-      height: 70px;
-      border-radius: 3px;
-      object-fit: cover;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .drawer-item-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .handoff-card {
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .handoff-card.completed {
-      background: var(--bg-surface);
-      opacity: 0.78;
-    }
-
-    .handoff-pin-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-    }
-
-    /* Toast */
-    .toast {
+    /* Toast Stack */
+    .toast-stack {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 90;
-      padding: 11px 16px;
-      background: var(--ink);
-      color: #FFFFFF;
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      font-weight: 500;
-      display: none;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      border: 1px solid #2A2A2A;
+      pointer-events: none;
     }
 
-    .toast.show {
-      display: inline-flex;
+    .toast-item {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: slideIn 0.2s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* ============================================================
        RESPONSIVE BREAKPOINTS
        ============================================================ */
-    @media (max-width: 1180px) {
-      .product-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+    @media (max-width: 1120px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 920px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        padding: 18px 16px 40px;
-      }
-
-      .filter-sidebar {
-        display: none;
-      }
-
-      .mobile-filter-btn {
-        display: inline-flex;
-      }
-
-      .verified-chip {
-        display: none;
-      }
-
-      .detail-modal {
-        grid-template-columns: 1fr;
-        max-height: 92vh;
-        overflow-y: auto;
-      }
-
-      .detail-media {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        min-height: 240px;
-        max-height: 300px;
-      }
-
-      .detail-body {
-        max-height: none;
-        overflow-y: visible;
-      }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; padding: 18px 16px 40px; }
+      .filter-sidebar { display: none; }
+      .mobile-filter-toggle { display: inline-flex; }
+      .inspector-modal { grid-template-columns: 1fr; overflow-y: auto; }
+      .inspector-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+      .inspector-right { overflow: visible; }
     }
 
     @media (max-width: 640px) {
-      .header-inner {
-        padding: 0 14px;
-        gap: 10px;
-      }
-
-      .header-search {
-        display: none;
-      }
-
-      .mobile-search-bar {
-        display: flex !important;
-      }
-
-      .icon-action-btn .action-label {
-        display: none;
-      }
-
-      .subnav-inner, .utility-ticker-inner {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 12px;
-      }
-
-      .field-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .header-inner { padding: 0 14px; }
+      .brand-edition, .header-search, .icon-btn .btn-label { display: none; }
+      .mobile-search-wrap { display: block !important; }
+      .utility-inner, .cat-inner { padding-left: 14px; padding-right: 14px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .field-grid { grid-template-columns: 1fr; }
     }
 
-    .mobile-search-bar {
+    .mobile-search-wrap {
       display: none;
       padding: 10px 14px;
+      background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      background: var(--bg-page);
     }
   </style>
 </head>
 <body>
 
   <!-- ============================================================
-       1. STICKY MINIMAL HEADER
+       1. GLASSMORPHIC STICKY HEADER
        ============================================================ -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="CampusKart Home">
+      <a href="#top" class="brand">
+        <span class="brand-mark">CK</span>
         <span class="brand-wordmark">CAMPUSKART</span>
-        <span class="brand-edu">.edu</span>
+        <span class="brand-edition">CS &amp; DSIT EDITION</span>
       </a>
 
       <div class="header-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="desktopSearch" placeholder="Search calculators, hoodies, textbooks, services..." autocomplete="off">
-        <button type="button" id="clearDesktopSearch" class="search-clear" aria-label="Clear search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="desktopSearch" placeholder="Search Keychron, Arduino, Raspberry Pi, Java prep..." autocomplete="off">
+        <span class="kbd-hint">/</span>
       </div>
 
       <div class="header-actions">
-        <button type="button" class="icon-action-btn" id="openHandoffsBtn" aria-label="My Handoffs">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <span class="action-label">Handoffs</span>
-          <span class="count-pill" id="handoffCountBadge">0</span>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle Dark Mode" title="Toggle Light / Dev Dark Mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
 
-        <button type="button" class="icon-action-btn" id="openSavedBtn" aria-label="Saved Items">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          <span class="action-label">Saved</span>
-          <span class="count-pill" id="savedCountBadge">0</span>
+        <button type="button" class="icon-btn" id="openSavedBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="btn-label">Saved</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openPassesBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7zM14 14h3v3h-3z"/></svg>
+          <span class="btn-label">My Passes</span>
+          <span class="badge-count" id="passesCount">0</span>
         </button>
 
         <button type="button" class="btn-primary" id="openSellBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Sell Item</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Sell Gear</span>
         </button>
-
-        <div class="verified-chip" title="Logged in with university .edu email">
-          <span class="verified-dot"></span>
-          <span>Verified .edu</span>
-        </div>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Search Row -->
-  <div class="mobile-search-bar">
+  <!-- Mobile Search -->
+  <div class="mobile-search-wrap">
     <div class="header-search" style="display:flex; max-width:none;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="mobileSearch" placeholder="Search calculators, hoodies, textbooks, services..." autocomplete="off">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="mobileSearch" placeholder="Search CS gear, kits, notes..." autocomplete="off">
     </div>
   </div>
 
   <!-- ============================================================
-       2. SLIM HORIZONTAL CATEGORY & DEAL-TYPE BAR
+       2. LIVE UTILITY STRIP
        ============================================================ -->
-  <nav class="subnav-bar" aria-label="Marketplace Categories">
-    <div class="subnav-inner">
-      <div class="category-tabs" id="categoryTabs"></div>
-      <div class="quick-pills" id="quickPills">
-        <button type="button" class="quick-pill" data-quick="Buy">Buy</button>
-        <button type="button" class="quick-pill" data-quick="Rent">Rent</button>
-        <button type="button" class="quick-pill" data-quick="Swap">Swap</button>
-        <button type="button" class="quick-pill urgent-pill" data-quick="Urgent">Urgent Only</button>
+  <div class="utility-strip" id="top">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <div class="countdown-pill">
+          <span class="pulse-dot"></span>
+          <span>EXAM-WEEK DROPS END IN <span id="countdownTimer">04:18:52</span></span>
+        </div>
+        <div class="utility-stats">
+          <b id="totalListingsStat">12</b> Verified Listings &bull; <b>Rs. 0 Delivery</b> &bull; On-Campus Cafe Handoffs
+        </div>
+      </div>
+
+      <div class="cohort-pills" id="cohortPills">
+        <button type="button" class="cohort-pill active" data-cohort="All">All Cohorts</button>
+        <button type="button" class="cohort-pill" data-cohort="BSCS">BSCS</button>
+        <button type="button" class="cohort-pill" data-cohort="BSAI">BSAI</button>
+        <button type="button" class="cohort-pill" data-cohort="BSDS">BSDS</button>
+        <button type="button" class="cohort-pill" data-cohort="BSCY">BSCY</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       3. CATEGORY TABS & DEAL SEGMENT BAR
+       ============================================================ -->
+  <nav class="cat-bar" aria-label="Gear Categories">
+    <div class="cat-inner">
+      <div class="cat-tabs" id="categoryTabs"></div>
+      <div class="deal-segment" id="dealSegment">
+        <button type="button" class="deal-btn active" data-deal="All">All</button>
+        <button type="button" class="deal-btn" data-deal="Buy">Buy</button>
+        <button type="button" class="deal-btn" data-deal="Rent">Rent</button>
+        <button type="button" class="deal-btn" data-deal="Swap">Swap</button>
+        <button type="button" class="deal-btn" data-deal="Service">Service</button>
       </div>
     </div>
   </nav>
 
   <!-- ============================================================
-       3. THIN 1-LINE CAMPUS UTILITY TICKER
-       ============================================================ -->
-  <div class="utility-ticker" id="top">
-    <div class="utility-ticker-inner">
-      <div class="ticker-text">
-        <span><b>Campus-Only Verified Access</b></span>
-        <span class="ticker-sep">/</span>
-        <span><b>Rs. 0 Delivery</b> via On-Campus Handoffs</span>
-        <span class="ticker-sep">/</span>
-        <span>Safe Meetup Zones Active</span>
-      </div>
-      <a href="#handoff-zones" class="ticker-link">View Safe Meetup Zones</a>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       4. MAIN 2-COLUMN WORKSPACE
+       4. MAIN WORKSPACE
        ============================================================ -->
   <main class="workspace">
-    <!-- Left Sticky Filter Sidebar -->
-    <aside class="filter-sidebar" aria-label="Filter Listings" id="desktopFilterSidebar">
-      <div class="sidebar-header">
-        <span class="sidebar-title">Filters</span>
-        <button type="button" class="reset-link" id="resetFiltersBtn">Reset Filters</button>
+    <!-- Sticky Filter Sidebar -->
+    <aside class="filter-sidebar" id="filterSidebar">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Hardware Filters</span>
+        <button type="button" class="reset-btn" id="resetFiltersBtn">Reset</button>
       </div>
 
-      <div class="filter-group">
-        <div class="filter-label">Deal Type</div>
-        <div class="filter-check-list">
-          <label class="check-row"><input type="checkbox" name="dealType" value="Buy"> Buy</label>
-          <label class="check-row"><input type="checkbox" name="dealType" value="Rent"> Rent</label>
-          <label class="check-row"><input type="checkbox" name="dealType" value="Swap"> Swap</label>
-          <label class="check-row"><input type="checkbox" name="dealType" value="Micro-Service"> Micro-Service</label>
-        </div>
-      </div>
-
-      <div class="filter-group">
-        <div class="filter-label">
+      <div class="filter-block">
+        <div class="filter-block-title">
           <span>Max Price</span>
-          <span class="price-readout" id="priceReadout">Rs. 10,000</span>
+          <span class="mono-val" id="maxPriceLabel">Rs. 40,000</span>
         </div>
-        <input type="range" id="priceSlider" class="price-slider" min="200" max="10000" step="100" value="10000">
+        <input type="range" id="maxPriceSlider" class="range-slider" min="500" max="40000" step="500" value="40000">
       </div>
 
-      <div class="filter-group">
-        <div class="filter-label">Condition</div>
-        <div class="filter-check-list">
-          <label class="check-row"><input type="checkbox" name="condition" value="Brand New"> Brand New</label>
-          <label class="check-row"><input type="checkbox" name="condition" value="Like New"> Like New</label>
-          <label class="check-row"><input type="checkbox" name="condition" value="Gently Used"> Gently Used</label>
+      <div class="filter-block">
+        <div class="filter-block-title">Condition</div>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" name="condition" value="Brand New"> Brand New</label>
+          <label class="check-item"><input type="checkbox" name="condition" value="Like New"> Like New</label>
+          <label class="check-item"><input type="checkbox" name="condition" value="Lab Tested"> Lab Tested</label>
         </div>
       </div>
 
-      <div class="filter-group">
-        <div class="filter-label">Meetup Zone</div>
-        <div class="filter-check-list">
-          <label class="check-row"><input type="checkbox" name="zone" value="Campus Cafe"> Campus Cafe</label>
-          <label class="check-row"><input type="checkbox" name="zone" value="Library Lawn"> Library Lawn</label>
-          <label class="check-row"><input type="checkbox" name="zone" value="Main Gate"> Main Gate</label>
-          <label class="check-row"><input type="checkbox" name="zone" value="CS Block"> CS Block</label>
+      <div class="filter-block">
+        <div class="filter-block-title">Campus Meetup Spot</div>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" name="zone" value="Campus Cafe"> Campus Cafe</label>
+          <label class="check-item"><input type="checkbox" name="zone" value="CS Lab Corridor"> CS Lab Corridor</label>
+          <label class="check-item"><input type="checkbox" name="zone" value="Library Lawn"> Library Lawn</label>
+          <label class="check-item"><input type="checkbox" name="zone" value="Main Gate"> Main Gate</label>
         </div>
+      </div>
+
+      <div class="filter-block">
+        <label class="check-item">
+          <input type="checkbox" id="urgentOnlyCheck">
+          <span style="color:var(--accent-orange); font-weight:600;">Urgent Drops Only</span>
+        </label>
       </div>
     </aside>
 
-    <!-- Right Fluid Product Grid Column -->
-    <section class="grid-column">
+    <!-- Product Grid Column -->
+    <section class="grid-col">
       <div class="grid-topbar">
         <div class="grid-topbar-left">
-          <button type="button" class="mobile-filter-btn" id="openMobileFiltersBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><line x1="4" x2="20" y1="6" y2="6"/><line x1="7" x2="17" y1="12" y2="12"/><line x1="10" x2="14" y1="18" y2="18"/></svg>
+          <button type="button" class="mobile-filter-toggle" id="openMobileFilterBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="15" height="15"><line x1="4" x2="20" y1="6" y2="6"/><line x1="7" x2="17" y1="12" y2="12"/><line x1="10" x2="14" y1="18" y2="18"/></svg>
             <span>Filters</span>
           </button>
-          <p class="results-count" id="resultsCount">Showing <strong>12</strong> listings</p>
+          <p class="results-text" id="resultsText">Showing <b>12</b> CS listings</p>
         </div>
 
-        <div class="sort-wrap">
+        <div class="sort-box">
           <label for="sortSelect">Sort:</label>
           <select id="sortSelect" class="sort-select">
-            <option value="newest">Newest</option>
+            <option value="featured">Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
-            <option value="urgent">Urgent First</option>
+            <option value="urgent">Urgent Drops</option>
           </select>
         </div>
       </div>
@@ -1718,17 +1504,17 @@
   </main>
 
   <!-- ============================================================
-       5. SAFE ON-CAMPUS HANDOFF ZONES TABLE & FOOTER
+       5. SEMANTIC HTML SECTION: VERIFIED ON-CAMPUS HANDOFF ZONES
        ============================================================ -->
   <section class="zones-section" id="handoff-zones">
     <div class="zones-inner">
-      <div class="zones-header">
+      <div class="zones-head">
         <div>
-          <div class="zones-kicker">Zero Shipping · Verified Campus Spots</div>
-          <h2 class="zones-title">Safe On-Campus Handoff Zones</h2>
+          <div class="zones-kicker">Zero Shipping &bull; Verified .edu Exchanges</div>
+          <h2 class="zones-title">Verified On-Campus Handoff Zones</h2>
         </div>
-        <p class="zones-note">
-          All trades happen in <b>well-lit, high-footfall campus zones</b> between lectures. Verify the buyer's <b>4-digit Handoff PIN</b> before completing any exchange.
+        <p style="font-size:13px; color:var(--ink-muted); max-width:500px;">
+          Inspect keyboards, Raspberry Pi boards, and calculators in <b>high-visibility campus zones</b> with power outlets before sharing your <b>4-digit Handoff PIN</b>.
         </p>
       </div>
 
@@ -1736,36 +1522,36 @@
         <table class="zones-table">
           <thead>
             <tr>
-              <th>Meetup Zone</th>
-              <th>Peak Between-Class Hours</th>
-              <th>Avg Wait</th>
-              <th>Best For</th>
+              <th>Zone</th>
+              <th>Best Hours</th>
+              <th>Wi-Fi / Power Outlets</th>
+              <th>Safety Notes</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><b>Campus Cafe</b> (Main Seating)</td>
-              <td class="mono-cell">11:15 AM – 2:00 PM</td>
-              <td class="mono-cell">~4 mins</td>
-              <td>Calculators, earbuds, hoodies, quick cash trades</td>
+              <td><b>Campus Cafe</b> (Main Deck)</td>
+              <td class="mono">11:00 AM – 2:30 PM</td>
+              <td>Eduroam 5GHz &bull; Wall sockets near booths</td>
+              <td>High student footfall; ideal for peripherals, audio gear &amp; quick cash trades.</td>
             </tr>
             <tr>
-              <td><b>Library Lawn</b> (Benches)</td>
-              <td class="mono-cell">10:00 AM – 4:00 PM</td>
-              <td class="mono-cell">~5 mins</td>
-              <td>Textbooks, handwritten exam notes, calm inspection</td>
+              <td><b>CS Lab Corridor</b> (Floor 2)</td>
+              <td class="mono">10:30 AM – 4:30 PM</td>
+              <td>CS-Lab Gigabit Wi-Fi &bull; Bench power strips</td>
+              <td><b>Best for hardware testing</b> (Arduino, Pi, USB-C hubs) right outside labs.</td>
             </tr>
             <tr>
-              <td><b>Main Gate</b> (Guard Booth)</td>
-              <td class="mono-cell">1:00 PM – 5:15 PM</td>
-              <td class="mono-cell">~3 mins</td>
-              <td>Keyboards, larger dorm gear, end-of-day handoffs</td>
+              <td><b>Library Lawn</b> (Central Benches)</td>
+              <td class="mono">9:30 AM – 3:30 PM</td>
+              <td>Campus-Wide Wi-Fi &bull; Shaded seating</td>
+              <td>Quiet zone for flipping through CLRS textbooks, Java notes &amp; tutoring intros.</td>
             </tr>
             <tr>
-              <td><b>CS Block</b> (Ground Lobby)</td>
-              <td class="mono-cell">11:30 AM – 3:30 PM</td>
-              <td class="mono-cell">~3 mins</td>
-              <td>Arduino kits, USB-C hubs, PPT &amp; coding micro-services</td>
+              <td><b>Main Gate</b> (Security Desk)</td>
+              <td class="mono">1:00 PM – 5:30 PM</td>
+              <td>24/7 CCTV &amp; Campus Security Guard</td>
+              <td>Fastest end-of-day pickup spot before catching university buses.</td>
             </tr>
           </tbody>
         </table>
@@ -1775,107 +1561,93 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div><b>CAMPUSKART</b> — Peer-to-peer marketplace exclusively for verified <b>.edu</b> students.</div>
+      <div><b>CAMPUSKART</b> &mdash; Built for <b>BSCS, BSAI, BSDS &amp; BSCY</b> students. Zero delivery fees, 100% verified <b>.edu</b> access.</div>
       <div class="footer-links">
-        <a href="#top">Browse All</a>
-        <a href="#handoff-zones">Meetup Zones</a>
-        <a href="#top" id="footerSellLink">Sell an Item</a>
+        <a href="#top">Browse Gear</a>
+        <a href="#handoff-zones">Handoff Zones</a>
+        <a href="#top" id="footerSellLink">Sell Gear</a>
       </div>
     </div>
   </footer>
 
   <!-- ============================================================
-       MODAL 1: SPLIT-PANE PRODUCT DETAIL MODAL
+       MODAL 1: SPLIT-PANE PRODUCT INSPECTOR MODAL
        ============================================================ -->
-  <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
-    <div class="detail-modal">
-      <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Close modal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  <div class="overlay" id="inspectorOverlay" role="dialog" aria-modal="true">
+    <div class="inspector-modal">
+      <button type="button" class="modal-close" id="closeInspectorBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
 
-      <div class="detail-media">
-        <img id="detailImg" src="" alt="">
+      <div class="inspector-left">
+        <div class="inspector-photo-wrap">
+          <img id="inspImg" src="" alt="">
+        </div>
+        <div class="inspector-specs-box">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--ink-subtle); text-transform:uppercase; margin-bottom:8px;">Item Specs</div>
+            <div class="chip-row" id="inspSpecs"></div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--ink-subtle); text-transform:uppercase; margin-bottom:8px;">Campus Trust Badges</div>
+            <div class="chip-row" id="inspTrust"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="detail-body">
-        <div class="detail-top-meta" id="detailTopMeta"></div>
-        <h2 class="detail-title" id="detailTitle"></h2>
-        <div class="detail-price" id="detailPrice"></div>
+      <div class="inspector-right">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;" id="inspBadges"></div>
+        <h2 style="font-family:var(--font-display); font-size:20px; font-weight:700; line-height:1.25; padding-right:28px;" id="inspTitle"></h2>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
+          <span style="font-family:var(--font-mono); font-size:22px; font-weight:700;" id="inspPrice"></span>
+          <span style="font-size:12.5px; color:var(--ink-muted);" id="inspSellerMeta"></span>
+        </div>
+        <p style="font-size:13.5px; color:var(--ink-muted); line-height:1.5;" id="inspDesc"></p>
 
-        <div class="detail-specs">
-          <div class="spec-item"><span>Condition</span><strong id="detailCondition"></strong></div>
-          <div class="spec-item"><span>Meetup Zone</span><strong id="detailZone"></strong></div>
-          <div class="spec-item"><span>Category</span><strong id="detailCategory"></strong></div>
-          <div class="spec-item"><span>Delivery Fee</span><strong>Rs. 0 (Campus Handoff)</strong></div>
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab-btn active" data-tab="handoff">Book Handoff Pass</button>
+          <button type="button" class="modal-tab-btn" data-tab="chat">Negotiate / Chat</button>
         </div>
 
-        <p class="detail-desc" id="detailDesc"></p>
-
-        <!-- Verified Seller Card -->
-        <div class="seller-box">
-          <div class="seller-box-top">
-            <div class="seller-id">
-              <div class="seller-avatar" id="detailSellerInitials"></div>
-              <div>
-                <div id="detailSellerName"></div>
-                <div style="font-size:11.5px; color:var(--accent-verified); font-weight:500;">Verified .edu Student</div>
-              </div>
-            </div>
-            <button type="button" class="btn-secondary" id="detailSaveBtn" style="height:30px; padding:0 10px; font-size:12px;">Save</button>
-          </div>
-          <div class="trust-badges" id="detailTrustBadges"></div>
-        </div>
-
-        <!-- Two-Tab Action Panel -->
-        <div class="action-tabs">
-          <button type="button" class="action-tab-btn active" data-tab="handoff">Book Handoff</button>
-          <button type="button" class="action-tab-btn" data-tab="chat">Quick Offer / Chat</button>
-        </div>
-
-        <!-- Tab 1: Book Handoff -->
-        <div class="tab-panel active" id="tabHandoff">
+        <!-- Handoff Booking Tab -->
+        <div class="modal-panel active" id="panelHandoff">
           <form id="handoffForm" style="display:flex; flex-direction:column; gap:10px;">
-            <div class="field-grid-2">
+            <div class="field-grid">
               <div>
-                <label class="field-label" for="bookingZone">Meetup Spot</label>
-                <select id="bookingZone" class="field-select">
+                <label class="field-label" for="bookZone">Campus Meetup Spot</label>
+                <select id="bookZone" class="field-select">
                   <option value="Campus Cafe">Campus Cafe</option>
+                  <option value="CS Lab Corridor">CS Lab Corridor</option>
                   <option value="Library Lawn">Library Lawn</option>
                   <option value="Main Gate">Main Gate</option>
-                  <option value="CS Block">CS Block</option>
                 </select>
               </div>
               <div>
-                <label class="field-label" for="bookingTime">Time Slot</label>
-                <select id="bookingTime" class="field-select">
-                  <option value="11:30 AM Break">11:30 AM Break</option>
-                  <option value="1:15 PM Lunch">1:15 PM Lunch</option>
-                  <option value="3:00 PM After Labs">3:00 PM After Labs</option>
-                  <option value="4:45 PM Before Leaving">4:45 PM Before Leaving</option>
+                <label class="field-label" for="bookSlot">Time Slot</label>
+                <select id="bookSlot" class="field-select">
+                  <option value="11:15 AM Break">11:15 AM Break</option>
+                  <option value="1:00 PM Lunch">1:00 PM Lunch</option>
+                  <option value="2:45 PM After Lab">2:45 PM After Lab</option>
+                  <option value="4:30 PM Main Gate">4:30 PM Main Gate</option>
                 </select>
               </div>
             </div>
             <div>
-              <label class="field-label" for="bookingNote">Note for Seller (Optional)</label>
-              <input type="text" id="bookingNote" class="field-input" placeholder="e.g., Wearing a grey hoodie, bringing exact cash">
+              <label class="field-label" for="bookBuyer">Your Name &amp; Cohort</label>
+              <input type="text" id="bookBuyer" class="field-input" value="Ali H. (BSCS '28)" required>
             </div>
-            <button type="submit" class="btn-primary" style="width:100%; height:40px;">Confirm Rs. 0 Handoff</button>
+            <button type="submit" class="btn-primary" style="width:100%; height:40px;">Generate Digital Handoff Pass</button>
           </form>
 
-          <div id="handoffConfirmedBox" class="pin-confirmed-box" style="display:none;">
-            <div style="font-size:12px; font-weight:700; color:var(--accent-verified); text-transform:uppercase; letter-spacing:0.05em;">Handoff Confirmed</div>
-            <div class="pin-code" id="confirmedPinDisplay">PIN 0000</div>
-            <div style="font-size:12.5px; color:var(--ink);" id="confirmedSummary"></div>
-            <div style="font-size:11.5px; color:var(--ink-muted);">Saved to <b>My Handoffs</b>. Share this PIN only when inspecting the item.</div>
-          </div>
+          <div id="passOutputWrap" style="display:none;"></div>
         </div>
 
-        <!-- Tab 2: Quick Offer / Chat -->
-        <div class="tab-panel" id="tabChat">
-          <div class="chat-box" id="chatMessages"></div>
-          <div class="quick-offer-chips" id="quickOfferChips"></div>
-          <form id="chatForm" class="chat-input-row">
-            <input type="text" id="chatInput" class="field-input" placeholder="Message seller or make an offer..." autocomplete="off">
+        <!-- Live Chat Tab -->
+        <div class="modal-panel" id="panelChat">
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chip-row" id="quickOffers"></div>
+          <form id="chatForm" style="display:flex; gap:8px;">
+            <input type="text" id="chatInput" class="field-input" placeholder="Message seller..." autocomplete="off">
             <button type="submit" class="btn-primary" style="flex-shrink:0;">Send</button>
           </form>
         </div>
@@ -1884,453 +1656,540 @@
   </div>
 
   <!-- ============================================================
-       MODAL 2: + SELL ITEM MODAL
+       MODAL 2: + SELL GEAR MODAL
        ============================================================ -->
   <div class="overlay" id="sellOverlay" role="dialog" aria-modal="true">
     <div class="sell-modal">
-      <button type="button" class="modal-close" id="closeSellBtn" aria-label="Close sell modal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <button type="button" class="modal-close" id="closeSellBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
 
-      <h2>List an Item on CampusKart</h2>
-      <p class="sell-modal-sub">Posted immediately to verified .edu students. Zero platform fees.</p>
+      <h2 style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:4px;">List CS Gear on CampusKart</h2>
+      <p style="font-size:13px; color:var(--ink-muted); margin-bottom:16px;">Published instantly to verified .edu cohorts with zero platform fees.</p>
 
       <form id="sellForm" style="display:flex; flex-direction:column; gap:12px;">
-        <div class="upload-zone">
-          <div class="upload-preview" id="uploadPreviewBox">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <label class="dropzone" id="dropzone" for="sellFileInput">
+          <div class="drop-preview" id="dropPreview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20" style="color:var(--ink-subtle);"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
           </div>
           <div style="flex:1;">
-            <label class="field-label" for="sellPhoto">Product Photo (Optional — auto studio preview if empty)</label>
-            <input type="file" id="sellPhoto" accept="image/*" style="font-size:12px; width:100%;">
+            <div style="font-size:13px; font-weight:600;">Drop product photo or click to browse</div>
+            <div style="font-size:11.5px; color:var(--ink-muted);">Optional — studio hardware render auto-generated if empty</div>
           </div>
-        </div>
+          <input type="file" id="sellFileInput" accept="image/*" style="display:none;">
+        </label>
 
         <div>
-          <label class="field-label" for="sellTitle">Title *</label>
-          <input type="text" id="sellTitle" class="field-input" required placeholder="e.g., Casio fx-991EX ClassWiz Calculator">
+          <label class="field-label" for="sellTitle">Item Title *</label>
+          <input type="text" id="sellTitle" class="field-input" required placeholder="e.g., Keychron K6 Mechanical Keyboard">
         </div>
 
-        <div class="field-grid-2">
-          <div>
-            <label class="field-label" for="sellDealType">Deal Type</label>
-            <select id="sellDealType" class="field-select">
-              <option value="Buy">Buy</option>
-              <option value="Rent">Rent</option>
-              <option value="Swap">Swap</option>
-              <option value="Micro-Service">Micro-Service</option>
-            </select>
-          </div>
+        <div class="field-grid">
           <div>
             <label class="field-label" for="sellCategory">Category</label>
             <select id="sellCategory" class="field-select">
-              <option value="Tech & Calc">Tech &amp; Calc</option>
-              <option value="Books & Notes">Books &amp; Notes</option>
-              <option value="Apparel">Apparel</option>
-              <option value="Dorm & Gear">Dorm &amp; Gear</option>
-              <option value="Services">Services</option>
+              <option value="Peripherals">Peripherals</option>
+              <option value="Lab & Hardware">Lab &amp; Hardware</option>
+              <option value="Textbooks & Notes">Textbooks &amp; Notes</option>
+              <option value="Audio & Power">Audio &amp; Power</option>
+              <option value="Coding Services">Coding Services</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sellDeal">Deal Type</label>
+            <select id="sellDeal" class="field-select">
+              <option value="Buy">Buy</option>
+              <option value="Rent">Rent</option>
+              <option value="Swap">Swap</option>
+              <option value="Service">Service</option>
             </select>
           </div>
         </div>
 
-        <div class="field-grid-2">
+        <div class="field-grid">
           <div>
-            <label class="field-label" for="sellPrice">Price in Rs. (0 if Swap)</label>
-            <input type="number" id="sellPrice" class="field-input" min="0" required placeholder="1500">
+            <label class="field-label" for="sellPrice">Price (Rs.) *</label>
+            <input type="number" id="sellPrice" class="field-input" min="0" required placeholder="3500">
           </div>
           <div>
             <label class="field-label" for="sellCondition">Condition</label>
             <select id="sellCondition" class="field-select">
               <option value="Brand New">Brand New</option>
               <option value="Like New" selected>Like New</option>
-              <option value="Gently Used">Gently Used</option>
+              <option value="Lab Tested">Lab Tested</option>
             </select>
           </div>
         </div>
 
-        <div class="field-grid-2">
+        <div class="field-grid">
           <div>
-            <label class="field-label" for="sellZone">Preferred Meetup Zone</label>
+            <label class="field-label" for="sellCohort">CS Cohort</label>
+            <select id="sellCohort" class="field-select">
+              <option value="BSCS '28">BSCS '28</option>
+              <option value="BSAI '29">BSAI '29</option>
+              <option value="BSDS '28">BSDS '28</option>
+              <option value="BSCY '28">BSCY '28</option>
+              <option value="BSCS '27">BSCS '27</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sellZone">Meetup Zone</label>
             <select id="sellZone" class="field-select">
               <option value="Campus Cafe">Campus Cafe</option>
+              <option value="CS Lab Corridor">CS Lab Corridor</option>
               <option value="Library Lawn">Library Lawn</option>
               <option value="Main Gate">Main Gate</option>
-              <option value="CS Block">CS Block</option>
             </select>
           </div>
+        </div>
+
+        <div class="field-grid">
           <div>
-            <label class="field-label" for="sellSeller">Your Name &amp; Dept</label>
-            <input type="text" id="sellSeller" class="field-input" required value="You · BSCS">
+            <label class="field-label" for="sellSeller">Your Name *</label>
+            <input type="text" id="sellSeller" class="field-input" required value="Ali H.">
+          </div>
+          <div style="display:flex; align-items:flex-end; padding-bottom:8px;">
+            <label class="check-item">
+              <input type="checkbox" id="sellUrgent">
+              <span style="color:var(--accent-orange); font-weight:600;">Urgent Exam-Week Drop</span>
+            </label>
           </div>
         </div>
 
-        <label class="check-row" style="margin-top:2px;">
-          <input type="checkbox" id="sellUrgent">
-          <span>Mark as <b style="color:var(--accent-urgent);">Urgent Drop</b> (priced to sell today)</span>
-        </label>
-
-        <div>
-          <label class="field-label" for="sellDesc">Description</label>
-          <textarea id="sellDesc" class="field-textarea" rows="3" placeholder="Mention included accessories, semester used, or swap preferences..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary" style="width:100%; height:40px; margin-top:4px;">Publish Listing Live</button>
+        <button type="submit" class="btn-primary" style="width:100%; height:40px;">Publish Listing Live</button>
       </form>
     </div>
   </div>
 
   <!-- ============================================================
-       SLIDE-OVER DRAWERS: SAVED, HANDOFFS, MOBILE FILTERS
+       SLIDE-OVER DRAWERS: SAVED, MY PASSES, MOBILE FILTERS
        ============================================================ -->
   <div class="drawer-overlay" id="savedDrawer">
     <div class="drawer-panel">
-      <div class="drawer-header">
-        <h3>Saved Items</h3>
-        <button type="button" class="btn-secondary" data-close-drawer="savedDrawer" style="height:30px; padding:0 10px;">Close</button>
+      <div class="drawer-head">
+        <h3>Saved Gear</h3>
+        <button type="button" class="btn-secondary" data-close="savedDrawer" style="height:30px;">Close</button>
       </div>
       <div class="drawer-body" id="savedDrawerBody"></div>
     </div>
   </div>
 
-  <div class="drawer-overlay" id="handoffsDrawer">
+  <div class="drawer-overlay" id="passesDrawer">
     <div class="drawer-panel">
-      <div class="drawer-header">
-        <h3>My Handoffs</h3>
-        <button type="button" class="btn-secondary" data-close-drawer="handoffsDrawer" style="height:30px; padding:0 10px;">Close</button>
+      <div class="drawer-head">
+        <h3>My Handoff Passes</h3>
+        <button type="button" class="btn-secondary" data-close="passesDrawer" style="height:30px;">Close</button>
       </div>
-      <div class="drawer-body" id="handoffsDrawerBody"></div>
+      <div class="drawer-body" id="passesDrawerBody"></div>
     </div>
   </div>
 
   <div class="drawer-overlay" id="mobileFilterDrawer">
     <div class="drawer-panel">
-      <div class="drawer-header">
-        <h3>Filter Listings</h3>
-        <button type="button" class="btn-secondary" data-close-drawer="mobileFilterDrawer" style="height:30px; padding:0 10px;">Done</button>
+      <div class="drawer-head">
+        <h3>Filter Hardware</h3>
+        <button type="button" class="btn-secondary" data-close="mobileFilterDrawer" style="height:30px;">Done</button>
       </div>
       <div class="drawer-body" id="mobileFilterBody"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast"></div>
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
 
   <script>
     /* ============================================================
-       BULLETPROOF STUDIO SVG FALLBACK GENERATOR
-       Generates a clean editorial SVG data-URI if an Unsplash image
-       fails to load or the user is offline.
+       BESPOKE STUDIO-LIT SVG PRODUCT FALLBACK GENERATOR
+       Renders a unique hardware illustration per CS item type
+       if an Unsplash image is blocked on campus Wi-Fi.
        ============================================================ */
-    function makeStudioFallback(title, category, priceLabel) {
-      const safeTitle = String(title).replace(/[&<>"]/g, '').slice(0, 26);
-      const safeCat = String(category).toUpperCase().replace(/[&<>"]/g, '');
+    function makeHardwareSVG(type, title, priceLabel) {
+      const safeTitle = String(title).replace(/[&<>"]/g, '').slice(0, 30);
       const safePrice = String(priceLabel).replace(/[&<>"]/g, '');
 
+      const illustrations = {
+        keyboard: `<rect x="115" y="135" width="370" height="150" rx="14" fill="#1E1E24" filter="url(#sh)"/><rect x="130" y="150" width="340" height="120" rx="8" fill="#2A2A32"/><g fill="#F4F4F6"><rect x="142" y="162" width="26" height="22" rx="4"/><rect x="174" y="162" width="26" height="22" rx="4"/><rect x="206" y="162" width="26" height="22" rx="4"/><rect x="238" y="162" width="26" height="22" rx="4"/><rect x="270" y="162" width="26" height="22" rx="4"/><rect x="302" y="162" width="26" height="22" rx="4"/><rect x="334" y="162" width="26" height="22" rx="4"/><rect x="366" y="162" width="26" height="22" rx="4"/><rect x="398" y="162" width="58" height="22" rx="4" fill="#FF4D1C"/><rect x="142" y="192" width="38" height="22" rx="4"/><rect x="186" y="192" width="26" height="22" rx="4"/><rect x="218" y="192" width="26" height="22" rx="4"/><rect x="250" y="192" width="26" height="22" rx="4"/><rect x="282" y="192" width="26" height="22" rx="4"/><rect x="314" y="192" width="26" height="22" rx="4"/><rect x="346" y="192" width="26" height="22" rx="4"/><rect x="378" y="192" width="78" height="22" rx="4"/><rect x="195" y="226" width="180" height="24" rx="4"/></g>`,
+        calculator: `<rect x="215" y="75" width="170" height="270" rx="16" fill="#18181D" filter="url(#sh)"/><rect x="233" y="96" width="134" height="62" rx="6" fill="#C9D8C5"/><text x="245" y="135" font-family="monospace" font-size="18" font-weight="700" fill="#101012">f(x)=dx/dt</text><g fill="#2E2E36"><rect x="235" y="178" width="26" height="20" rx="4"/><rect x="270" y="178" width="26" height="20" rx="4"/><rect x="305" y="178" width="26" height="20" rx="4"/><rect x="340" y="178" width="26" height="20" rx="4" fill="#FF4D1C"/><rect x="235" y="210" width="26" height="20" rx="4"/><rect x="270" y="210" width="26" height="20" rx="4"/><rect x="305" y="210" width="26" height="20" rx="4"/><rect x="340" y="210" width="26" height="20" rx="4"/><rect x="235" y="242" width="26" height="20" rx="4"/><rect x="270" y="242" width="26" height="20" rx="4"/><rect x="305" y="242" width="26" height="20" rx="4"/><rect x="340" y="242" width="26" height="52" rx="4" fill="#16A34A"/></g>`,
+        arduino: `<rect x="155" y="110" width="290" height="190" rx="10" fill="#0F6E6E" filter="url(#sh)"/><rect x="145" y="145" width="38" height="44" rx="4" fill="#D4D4D8"/><rect x="255" y="165" width="110" height="48" rx="4" fill="#18181D"/><g fill="#FACC15"><rect x="195" y="116" width="12" height="12"/><rect x="215" y="116" width="12" height="12"/><rect x="235" y="116" width="12" height="12"/><rect x="255" y="116" width="12" height="12"/><rect x="275" y="116" width="12" height="12"/><rect x="295" y="116" width="12" height="12"/><rect x="315" y="116" width="12" height="12"/><rect x="335" y="116" width="12" height="12"/></g><circle cx="408" cy="145" r="10" fill="#FF4D1C"/>`,
+        headphones: `<path d="M195 225 C195 110, 405 110, 405 225" fill="none" stroke="#18181D" stroke-width="24" stroke-linecap="round" filter="url(#sh)"/><rect x="172" y="198" width="46" height="96" rx="22" fill="#26262E"/><rect x="382" y="198" width="46" height="96" rx="22" fill="#26262E"/><circle cx="195" cy="246" r="8" fill="#FF4D1C"/>`,
+        mouse: `<rect x="235" y="100" width="130" height="215" rx="64" fill="#1C1C22" filter="url(#sh)"/><line x1="300" y1="100" x2="300" y2="185" stroke="#34343E" stroke-width="2"/><rect x="291" y="128" width="18" height="38" rx="9" fill="#D4D4D8"/>`,
+        books: `<rect x="170" y="120" width="260" height="54" rx="6" fill="#1E293B" filter="url(#sh)"/><rect x="185" y="178" width="250" height="54" rx="6" fill="#FF4D1C" filter="url(#sh)"/><rect x="160" y="236" width="275" height="54" rx="6" fill="#18181D" filter="url(#sh)"/><text x="200" y="152" font-family="monospace" font-size="14" fill="#FFFFFF">CLRS ALGORITHMS</text><text x="210" y="210" font-family="monospace" font-size="14" fill="#FFFFFF">DISCRETE MATH + JAVA</text>`,
+        pi: `<rect x="165" y="115" width="270" height="180" rx="10" fill="#15803D" filter="url(#sh)"/><rect x="235" y="165" width="66" height="66" rx="4" fill="#D4D4D8"/><rect x="385" y="135" width="56" height="44" rx="4" fill="#A1A1AA"/><rect x="385" y="195" width="56" height="44" rx="4" fill="#A1A1AA"/><rect x="180" y="124" width="170" height="14" rx="2" fill="#18181D"/>`,
+        code: `<rect x="145" y="95" width="310" height="200" rx="12" fill="#141418" filter="url(#sh)"/><rect x="160" y="112" width="280" height="166" rx="6" fill="#0B0B0D"/><circle cx="176" cy="126" r="4" fill="#FF4D1C"/><circle cx="190" cy="126" r="4" fill="#FACC15"/><circle cx="204" cy="126" r="4" fill="#16A34A"/><text x="176" y="165" font-family="monospace" font-size="15" fill="#22C55E">SELECT * FROM gpa</text><text x="176" y="192" font-family="monospace" font-size="15" fill="#F4F4F6">WHERE prep = '1-on-1';</text><rect x="115" y="295" width="370" height="16" rx="8" fill="#D4D4D8"/>`,
+        hub: `<rect x="170" y="165" width="260" height="76" rx="10" fill="#52525B" filter="url(#sh)"/><rect x="192" y="192" width="28" height="20" rx="3" fill="#18181D"/><rect x="234" y="192" width="28" height="20" rx="3" fill="#18181D"/><rect x="276" y="192" width="38" height="20" rx="3" fill="#18181D"/><rect x="330" y="192" width="22" height="20" rx="3" fill="#FF4D1C"/><path d="M170 203 L120 203" stroke="#18181D" stroke-width="8" stroke-linecap="round"/>`,
+        stand: `<path d="M165 280 L300 135 L435 280" fill="none" stroke="#A1A1AA" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" filter="url(#sh)"/><line x1="195" y1="280" x2="405" y2="280" stroke="#71717A" stroke-width="12" stroke-linecap="round"/>`,
+        powerbank: `<rect x="215" y="95" width="170" height="225" rx="18" fill="#18181D" filter="url(#sh)"/><rect x="242" y="128" width="116" height="44" rx="8" fill="#27272A"/><text x="260" y="156" font-family="monospace" font-size="18" font-weight="700" fill="#22C55E">100% PD</text><circle cx="275" cy="200" r="4" fill="#22C55E"/><circle cx="292" cy="200" r="4" fill="#22C55E"/><circle cx="309" cy="200" r="4" fill="#22C55E"/><circle cx="326" cy="200" r="4" fill="#22C55E"/>`,
+        stickers: `<rect x="165" y="105" width="270" height="190" rx="14" fill="#D4D4D8" filter="url(#sh)"/><rect x="190" y="130" width="76" height="36" rx="6" fill="#101012" transform="rotate(-6 190 130)"/><text x="200" y="153" font-family="monospace" font-size="12" fill="#22C55E">sudo rm</text><circle cx="340" cy="170" r="34" fill="#FF4D1C"/><text x="320" y="175" font-family="monospace" font-size="13" font-weight="700" fill="#FFFFFF">LINUX</text><rect x="210" y="215" width="95" height="34" rx="17" fill="#16A34A"/><text x="228" y="236" font-family="monospace" font-size="12" font-weight="700" fill="#FFFFFF">git push</text>`
+      };
+
+      const shape = illustrations[type] || illustrations.code;
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
-          <rect width="480" height="600" fill="#F6F6F3"/>
-          <rect x="24" y="24" width="432" height="552" fill="none" stroke="#E4E4DF" stroke-width="1.5"/>
-          <text x="44" y="64" font-family="monospace" font-size="13" font-weight="700" fill="#63635E" letter-spacing="2">${safeCat}</text>
-          <g transform="translate(180, 210)" stroke="#111111" stroke-width="2" fill="none">
-            <rect x="10" y="10" width="100" height="100" rx="6"/>
-            <line x1="10" y1="40" x2="110" y2="40"/>
-            <circle cx="60" cy="75" r="14"/>
-          </g>
-          <text x="44" y="495" font-family="sans-serif" font-size="18" font-weight="700" fill="#111111">${safeTitle}</text>
-          <text x="44" y="528" font-family="monospace" font-size="16" font-weight="700" fill="#63635E">${safePrice}</text>
-          <text x="44" y="556" font-family="monospace" font-size="11" fill="#8C8C86">CAMPUSKART STUDIO PREVIEW</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E7E7E0"/>
+            </radialGradient>
+            <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#101012" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <rect width="600" height="450" fill="url(#bg)"/>
+          ${shape}
+          <text x="28" y="405" font-family="sans-serif" font-size="16" font-weight="700" fill="#101012">${safeTitle}</text>
+          <text x="28" y="428" font-family="monospace" font-size="13" font-weight="700" fill="#5A5A60">${safePrice} · CAMPUSKART STUDIO</text>
         </svg>
       `;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
     }
 
-    window.handleImgError = function(imgEl, title, category, priceLabel) {
+    window.handleImgError = function(imgEl, type, title, priceLabel) {
       imgEl.onerror = null;
-      imgEl.src = makeStudioFallback(title, category, priceLabel);
+      imgEl.src = makeHardwareSVG(type, title, priceLabel);
     };
 
     /* ============================================================
-       INITIAL 12 REALISTIC PAKISTANI CAMPUS LISTINGS
+       12 CS & COMPUTING SCHOOL LISTINGS
        ============================================================ */
-    const DEFAULT_LISTINGS = [
+    const INITIAL_LISTINGS = [
       {
-        id: 'ck-101',
-        title: 'Casio fx-991EX ClassWiz Calculator',
-        category: 'Tech & Calc',
+        id: 'cs-1',
+        title: 'Keychron K2 Wireless Mechanical Keyboard (Brown Switches)',
+        price: 14500,
+        priceLabel: 'Rs. 14,500',
         dealType: 'Buy',
-        price: 2200,
-        priceLabel: 'Rs. 2,200',
+        category: 'Peripherals',
+        cohort: "BSCS '28",
+        cohortKey: 'BSCS',
         condition: 'Like New',
         zone: 'Campus Cafe',
-        urgent: false,
-        seller: 'Hamza K.',
-        dept: 'BSCS',
-        badges: ['Showed Up On Time', 'Zero Haggling'],
-        desc: 'Original ClassWiz with slide-on hard cover. Used for two semesters of Calculus and Linear Algebra. Solar + battery working 100%.',
-        img: 'https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700012
+        urgent: true,
+        seller: 'Bilal A.',
+        svgType: 'keyboard',
+        specs: ['75% Compact', 'Gateron Brown', 'Bluetooth 5.1 / USB-C', 'Mac + Linux Keys'],
+        badges: ['Lab Tested', 'Showed Up On Time', 'Zero Haggling'],
+        desc: 'Tactile Gateron Brown switches with white backlight and original keycap puller. Used cleanly for one semester of OOP & Web Dev.',
+        img: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'ck-102',
-        title: 'Scientific Calculator Exam-Week Rental',
-        category: 'Tech & Calc',
+        id: 'cs-2',
+        title: 'Casio fx-991EX ClassWiz Scientific Calculator',
+        price: 350,
+        priceLabel: 'Rs. 350/wk',
         dealType: 'Rent',
-        price: 150,
-        priceLabel: 'Rs. 150/day',
-        condition: 'Like New',
+        category: 'Lab & Hardware',
+        cohort: "BSAI '29",
+        cohortKey: 'BSAI',
+        condition: 'Lab Tested',
         zone: 'Library Lawn',
         urgent: false,
-        seller: 'Zainab A.',
-        dept: 'BSEE',
+        seller: 'Ayesha K.',
+        svgType: 'calculator',
+        specs: ['552 Functions', 'Matrix & Vector', 'Solar + Battery', 'Hard Slide Case'],
         badges: ['Saved My Midterm', 'Showed Up On Time'],
-        desc: 'Forgot your calculator before midterms? Rent my spare Casio fx-991ES Plus for Rs. 150/day. Just show your student ID card at handoff.',
-        img: 'https://images.unsplash.com/photo-1611125832047-1d7ad1e8e48f?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700011
+        desc: 'Rent for Linear Algebra, Calculus, or Probability exam week. Zero deposit—just verify your university .edu student ID at handoff.',
+        img: 'https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'ck-103',
-        title: 'Redragon K552 Mechanical Keyboard',
-        category: 'Tech & Calc',
+        id: 'cs-3',
+        title: 'Arduino Uno R3 + Breadboard & Sensor Lab Kit (DLD Ready)',
+        price: 3800,
+        priceLabel: 'Rs. 3,800',
         dealType: 'Buy',
-        price: 4500,
-        priceLabel: 'Rs. 4,500',
-        condition: 'Like New',
-        zone: 'Main Gate',
-        urgent: true,
-        seller: 'Daniyal R.',
-        dept: 'BSSE',
-        badges: ['Zero Haggling', 'Fast Responder'],
-        desc: 'Red switches, compact TKL layout, red LED backlight. Need quick cash before semester break—priced to move today.',
-        img: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700010
-      },
-      {
-        id: 'ck-104',
-        title: 'Calculus: Early Transcendentals (8th Ed)',
-        category: 'Books & Notes',
-        dealType: 'Buy',
-        price: 850,
-        priceLabel: 'Rs. 850',
-        condition: 'Gently Used',
-        zone: 'Library Lawn',
+        category: 'Lab & Hardware',
+        cohort: "BSCS '28",
+        cohortKey: 'BSCS',
+        condition: 'Lab Tested',
+        zone: 'CS Lab Corridor',
         urgent: false,
-        seller: 'Bilal M.',
-        dept: 'BSCS',
-        badges: ['Saved My Midterm'],
-        desc: 'James Stewart 8th Edition paperback. Clean binding, minimal pencil highlights in chapters 3–5. Half the bookstore price.',
-        img: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700009
+        seller: 'Hamza R.',
+        svgType: 'arduino',
+        specs: ['Arduino Uno R3', '830-pt Breadboard', 'Ultrasonic + Servo', '65 Jumper Wires'],
+        badges: ['Lab Tested', 'Fast Responder'],
+        desc: 'Everything required for Digital Logic Design & Embedded Systems labs. Tested on Lab 2 benches before listing.',
+        img: 'https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'ck-105',
-        title: 'Oversized Charcoal Vintage Hoodie (L)',
-        category: 'Apparel',
+        id: 'cs-4',
+        title: 'Sony WH-1000XM4 ANC Headphones (Cafe Coding Essential)',
+        price: 36500,
+        priceLabel: 'Rs. 36,500',
         dealType: 'Buy',
-        price: 1900,
-        priceLabel: 'Rs. 1,900',
-        condition: 'Like New',
-        zone: 'Campus Cafe',
-        urgent: false,
-        seller: 'Ayesha T.',
-        dept: 'BBA',
-        badges: ['Showed Up On Time', 'Zero Haggling'],
-        desc: 'Heavyweight 400gsm washed charcoal fleece hoodie, boxy drop-shoulder fit. Worn twice, freshly washed. Great for chilly morning lectures.',
-        img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700008
-      },
-      {
-        id: 'ck-106',
-        title: 'Arduino Uno R3 Starter Kit + Breadboard',
-        category: 'Tech & Calc',
-        dealType: 'Buy',
-        price: 1400,
-        priceLabel: 'Rs. 1,400',
-        condition: 'Gently Used',
-        zone: 'CS Block',
-        urgent: false,
-        seller: 'Usman S.',
-        dept: 'BSCE',
-        badges: ['Saved My Midterm', 'Fast Responder'],
-        desc: 'Complete DLD/Embedded Systems lab kit: Arduino Uno R3, USB cable, 830-point breadboard, jumper wires, ultrasonic sensor, and LEDs.',
-        img: 'https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700007
-      },
-      {
-        id: 'ck-107',
-        title: 'Pitch Deck & PPT Polish (24h Turnaround)',
-        category: 'Services',
-        dealType: 'Micro-Service',
-        price: 600,
-        priceLabel: 'Rs. 600',
-        condition: 'Brand New',
-        zone: 'CS Block',
-        urgent: false,
-        seller: 'Hira N.',
-        dept: 'BDes',
-        badges: ['Saved My Midterm', 'Fast Responder'],
-        desc: 'Send me your messy Google Slides or PowerPoint before your class presentation. I will redesign up to 12 slides with clean typography and charts.',
-        img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700006
-      },
-      {
-        id: 'ck-108',
-        title: 'Sony WH-CH520 Wireless Headphones',
-        category: 'Tech & Calc',
-        dealType: 'Buy',
-        price: 5800,
-        priceLabel: 'Rs. 5,800',
+        category: 'Audio & Power',
+        cohort: "BSDS '28",
+        cohortKey: 'BSDS',
         condition: 'Like New',
         zone: 'Campus Cafe',
         urgent: true,
-        seller: 'Saad F.',
-        dept: 'ACF',
+        seller: 'Zainab M.',
+        svgType: 'headphones',
+        specs: ['Active Noise Cancelling', '30h Battery', 'Multipoint BT', 'Hard Travel Case'],
         badges: ['Showed Up On Time', 'Zero Haggling'],
-        desc: 'Matte black Sony WH-CH520 with 50-hour battery life and USB-C cable. Upgrading to ANC headphones, selling urgently.',
-        img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700005
+        desc: 'Blocks out noisy cafeteria chatter during deep coding sessions. Includes original carry case and USB-C cable. Urgent drop before finals.',
+        img: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'ck-109',
-        title: 'White Chemistry Lab Coat (Size M)',
-        category: 'Apparel',
-        dealType: 'Swap',
-        price: 0,
-        priceLabel: 'SWAP',
-        condition: 'Like New',
-        zone: 'Main Gate',
-        urgent: false,
-        seller: 'Mariam Z.',
-        dept: 'BS Bio',
-        badges: ['Showed Up On Time'],
-        desc: 'Clean cotton lab coat with front pockets. Finished my lab requirement—open to swapping for a 10,000mAh power bank, notebook set, or campus hoodie.',
-        img: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700004
-      },
-      {
-        id: 'ck-110',
-        title: 'Anker PowerCore 10,000mAh Power Bank',
-        category: 'Dorm & Gear',
+        id: 'cs-5',
+        title: 'Logitech MX Master 3S Wireless Mouse',
+        price: 16500,
+        priceLabel: 'Rs. 16,500',
         dealType: 'Buy',
+        category: 'Peripherals',
+        cohort: "BSCY '28",
+        cohortKey: 'BSCY',
+        condition: 'Like New',
+        zone: 'CS Lab Corridor',
+        urgent: false,
+        seller: 'Omar T.',
+        svgType: 'mouse',
+        specs: ['8K DPI Sensor', 'Quiet Clicks', 'MagSpeed Wheel', 'Logi Bolt Receiver'],
+        badges: ['Lab Tested', 'Zero Haggling'],
+        desc: 'Graphite edition with horizontal thumb scroll wheel—insanely useful for wide VS Code timelines and terminal logs.',
+        img: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'cs-6',
+        title: 'CLRS Algorithms + Discrete Math & Java Notes Bundle',
         price: 2400,
         priceLabel: 'Rs. 2,400',
+        dealType: 'Swap',
+        category: 'Textbooks & Notes',
+        cohort: "BSCS '27",
+        cohortKey: 'BSCS',
         condition: 'Like New',
-        zone: 'Campus Cafe',
+        zone: 'Library Lawn',
         urgent: false,
-        seller: 'Taha I.',
-        dept: 'BSCS',
-        badges: ['Zero Haggling', 'Showed Up On Time'],
-        desc: 'Slim matte black Anker 10K with USB-C input/output. Holds ~2.5 full phone charges for long 8 AM to 5 PM campus days.',
-        img: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700003
+        seller: 'Mahnoor S.',
+        svgType: 'books',
+        specs: ['CLRS 3rd Edition', 'Rosen Discrete Math', 'Spiral Java Notes', '4 Solved Finals'],
+        badges: ['Saved My Midterm', 'Showed Up On Time'],
+        desc: 'Clean paperback CLRS + my A-grade spiral-bound Java & Discrete Math sheets. Happy to sell or swap for a USB-C hub or power bank.',
+        img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'ck-111',
-        title: 'DSA Handwritten Exam Notes + Past Papers',
-        category: 'Books & Notes',
+        id: 'cs-7',
+        title: 'Raspberry Pi 4 Model B (4GB) + Aluminum Case & 64GB SD',
+        price: 13500,
+        priceLabel: 'Rs. 13,500',
         dealType: 'Buy',
-        price: 350,
-        priceLabel: 'Rs. 350',
+        category: 'Lab & Hardware',
+        cohort: "BSAI '28",
+        cohortKey: 'BSAI',
+        condition: 'Lab Tested',
+        zone: 'CS Lab Corridor',
+        urgent: false,
+        seller: 'Saad F.',
+        svgType: 'pi',
+        specs: ['4GB LPDDR4', 'Passive Armor Case', '64GB SanDisk Ultra', 'Pre-flashed Pi OS'],
+        badges: ['Lab Tested', 'Fast Responder'],
+        desc: 'Used for my Computer Networks & IoT semester project. Runs Docker and Pi-hole effortlessly. Bring your laptop to test SSH at handoff.',
+        img: 'https://images.unsplash.com/photo-1629292670606-216736021162?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'cs-8',
+        title: '1-on-1 Java, SQL & Calculus Midterm Prep Session',
+        price: 800,
+        priceLabel: 'Rs. 800/hr',
+        dealType: 'Service',
+        category: 'Coding Services',
+        cohort: "BSCS '27",
+        cohortKey: 'BSCS',
         condition: 'Brand New',
         zone: 'Library Lawn',
         urgent: false,
-        seller: 'Omar W.',
-        dept: 'BSCS',
-        badges: ['Saved My Midterm'],
-        desc: 'Spiral-bound photocopies of my A-grade Data Structures & Algorithms notes: Trees, Graphs, DP, Sorting, plus 4 solved past finals.',
-        img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700002
+        seller: 'Hira N.',
+        svgType: 'code',
+        specs: ['TA-Level Coaching', 'Past Paper Walkthrough', 'Live Debugging', 'In-Person / Discord'],
+        badges: ['Saved My Midterm', 'Fast Responder'],
+        desc: 'Dean\'s List senior offering focused 1-hour debugging & exam prep sessions for OOP in Java, SQL Joins/Normalization, or Calc II.',
+        img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'ck-112',
-        title: 'USB-C 6-in-1 Aluminum Hub (HDMI + 3x USB)',
-        category: 'Dorm & Gear',
+        id: 'cs-9',
+        title: 'UGREEN 7-in-1 USB-C Hub (4K HDMI + 100W PD + Ethernet)',
+        price: 4500,
+        priceLabel: 'Rs. 4,500',
         dealType: 'Buy',
-        price: 1100,
-        priceLabel: 'Rs. 1,100',
+        category: 'Peripherals',
+        cohort: "BSCY '29",
+        cohortKey: 'BSCY',
         condition: 'Brand New',
-        zone: 'CS Block',
+        zone: 'CS Lab Corridor',
+        urgent: false,
+        seller: 'Taha I.',
+        svgType: 'hub',
+        specs: ['4K HDMI Projector Ready', '100W PD Pass-Through', 'Gigabit RJ45', 'Aluminum Shell'],
+        badges: ['Lab Tested', 'Showed Up On Time'],
+        desc: 'Essential for connecting MacBooks or ultrabooks to classroom HDMI projectors and lab Ethernet ports without dongles failing.',
+        img: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'cs-10',
+        title: 'Foldable Aluminum Laptop Stand (ThinkPad / MacBook)',
+        price: 2200,
+        priceLabel: 'Rs. 2,200',
+        dealType: 'Buy',
+        category: 'Peripherals',
+        cohort: "BSDS '29",
+        cohortKey: 'BSDS',
+        condition: 'Like New',
+        zone: 'Main Gate',
         urgent: false,
         seller: 'Fatima H.',
-        dept: 'BSSE',
-        badges: ['Fast Responder', 'Showed Up On Time'],
-        desc: 'Space gray aluminum USB-C hub with 4K HDMI (essential for classroom projectors), SD card reader, and 3 USB 3.0 ports.',
-        img: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=640&q=80',
-        createdAt: 1733700001
+        svgType: 'stand',
+        specs: ['6 Height Angles', 'CNC Aluminum', 'Silicone Anti-Slip', 'Pouch Included'],
+        badges: ['Showed Up On Time', 'Zero Haggling'],
+        desc: 'Folds completely flat into a backpack sleeve. Saves your neck during 4-hour library coding marathons.',
+        img: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'cs-11',
+        title: 'Anker 20,000mAh Fast Power Bank (Long Lab Backup)',
+        price: 6200,
+        priceLabel: 'Rs. 6,200',
+        dealType: 'Buy',
+        category: 'Audio & Power',
+        cohort: "BSAI '29",
+        cohortKey: 'BSAI',
+        condition: 'Like New',
+        zone: 'Campus Cafe',
+        urgent: true,
+        seller: 'Usman S.',
+        svgType: 'powerbank',
+        specs: ['20,000mAh Capacity', '20W USB-C PD', 'Dual Output', 'LED Charge Bar'],
+        badges: ['Zero Haggling', 'Fast Responder'],
+        desc: 'Lifesaver when all Cafe wall sockets are taken. Charges a phone 4x or tops up a tablet between back-to-back lectures.',
+        img: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'cs-12',
+        title: 'Vinyl Dev & Linux Laptop Sticker Pack (25 Waterproof)',
+        price: 450,
+        priceLabel: 'Rs. 450',
+        dealType: 'Buy',
+        category: 'Peripherals',
+        cohort: "BSCS '29",
+        cohortKey: 'BSCS',
+        condition: 'Brand New',
+        zone: 'Campus Cafe',
+        urgent: false,
+        seller: 'Daniyal R.',
+        svgType: 'stickers',
+        specs: ['25 Matte Vinyl', 'Waterproof', 'Linux / Git / Rust / Python', 'Zero Residue'],
+        badges: ['Showed Up On Time'],
+        desc: 'Curated matte-finish developer stickers (Arch Linux, Docker, Neovim, Git, Python, C++). Zero peeling on ThinkPad or MacBook lids.',
+        img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85'
       }
     ];
 
-    const CATEGORIES = ['All', 'Tech & Calc', 'Books & Notes', 'Apparel', 'Dorm & Gear', 'Services'];
+    const CATEGORIES = ['All Gear', 'Peripherals', 'Lab & Hardware', 'Textbooks & Notes', 'Audio & Power', 'Coding Services'];
 
     /* ============================================================
-       STATE & LOCALSTORAGE PERSISTENCE
+       STATE & PERSISTENCE
        ============================================================ */
-    const STORAGE_KEYS = {
-      listings: 'campuskart_v2_listings',
-      saved: 'campuskart_v2_saved',
-      handoffs: 'campuskart_v2_handoffs'
+    const KEYS = {
+      listings: 'ck_cs_listings_v1',
+      saved: 'ck_cs_saved_v1',
+      passes: 'ck_cs_passes_v1',
+      theme: 'ck_cs_theme_v1'
     };
 
-    function loadJSON(key, fallback) {
+    function loadStore(k, fallback) {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+        const v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : fallback;
+      } catch { return fallback; }
     }
 
-    let listings = loadJSON(STORAGE_KEYS.listings, DEFAULT_LISTINGS);
-    let savedIds = loadJSON(STORAGE_KEYS.saved, []);
-    let handoffs = loadJSON(STORAGE_KEYS.handoffs, []);
+    let listings = loadStore(KEYS.listings, INITIAL_LISTINGS);
+    let savedIds = loadStore(KEYS.saved, []);
+    let passes = loadStore(KEYS.passes, []);
 
     const state = {
-      category: 'All',
       search: '',
-      quickDeal: null, // 'Buy' | 'Rent' | 'Swap' | 'Urgent' | null
-      dealTypes: new Set(),
+      cohort: 'All',
+      category: 'All Gear',
+      dealType: 'All',
+      maxPrice: 40000,
       conditions: new Set(),
       zones: new Set(),
-      maxPrice: 10000,
-      sort: 'newest',
+      urgentOnly: false,
+      sort: 'featured',
       activeItemId: null,
-      uploadedImgData: null,
-      chatHistory: {} // itemId -> [{sender, text}]
+      uploadedDataUrl: null,
+      chats: {}
     };
 
-    function persistAll() {
+    function saveAll() {
       try {
-        localStorage.setItem(STORAGE_KEYS.listings, JSON.stringify(listings));
-        localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify(savedIds));
-        localStorage.setItem(STORAGE_KEYS.handoffs, JSON.stringify(handoffs));
-      } catch (e) {
-        // Ignore quota errors gracefully
-      }
+        localStorage.setItem(KEYS.listings, JSON.stringify(listings));
+        localStorage.setItem(KEYS.saved, JSON.stringify(savedIds));
+        localStorage.setItem(KEYS.passes, JSON.stringify(passes));
+      } catch {}
     }
 
     /* ============================================================
-       TOAST HELPER
+       TOAST STACK & THEME TOGGLE
        ============================================================ */
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    function showToast(text) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.textContent = text;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(KEYS.theme, theme);
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = theme === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
     }
 
     /* ============================================================
-       RENDER CATEGORIES & BADGES
+       EXAM-WEEK COUNTDOWN TIMER
+       ============================================================ */
+    let remainingSecs = (4 * 3600) + (18 * 60) + 52;
+    setInterval(() => {
+      if (remainingSecs > 0) remainingSecs--;
+      const h = String(Math.floor(remainingSecs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((remainingSecs % 3600) / 60)).padStart(2, '0');
+      const s = String(remainingSecs % 60).padStart(2, '0');
+      const el = document.getElementById('countdownTimer');
+      if (el) el.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    /* ============================================================
+       SVG QR CODE GENERATOR FOR HANDOFF PASS
+       ============================================================ */
+    function makeQRCodeSVG(seedStr) {
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      let cells = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const isCorner = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+          const bit = ((Math.abs(hash + r * 31 + c * 17) % 3) !== 0);
+          if (isCorner || bit) {
+            cells += `<rect x="${c * 8 + 4}" y="${r * 8 + 4}" width="7" height="7" fill="#101012"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 80 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" fill="#FFFFFF"/>${cells}</svg>`;
+    }
+
+    /* ============================================================
+       RENDER CATEGORIES, COUNTS & PRODUCT GRID
        ============================================================ */
     function renderCategoryTabs() {
-      const container = document.getElementById('categoryTabs');
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button type="button" class="cat-tab ${state.category === cat ? 'active' : ''}" data-cat="${cat}">
-          ${cat}
-        </button>
+      const wrap = document.getElementById('categoryTabs');
+      wrap.innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="cat-tab ${state.category === c ? 'active' : ''}" data-cat="${c}">${c}</button>
       `).join('');
-
-      container.querySelectorAll('.cat-tab').forEach(btn => {
+      wrap.querySelectorAll('.cat-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.category = btn.dataset.cat;
           renderCategoryTabs();
@@ -2339,79 +2198,50 @@
       });
     }
 
-    function updateHeaderBadges() {
-      const savedEl = document.getElementById('savedCountBadge');
-      const handoffEl = document.getElementById('handoffCountBadge');
-      const activeHandoffs = handoffs.filter(h => h.status !== 'completed').length;
-
-      savedEl.textContent = savedIds.length;
-      savedEl.classList.toggle('has-items', savedIds.length > 0);
-
-      handoffEl.textContent = activeHandoffs;
-      handoffEl.classList.toggle('has-items', activeHandoffs > 0);
+    function updateBadges() {
+      const sc = document.getElementById('savedCount');
+      const pc = document.getElementById('passesCount');
+      sc.textContent = savedIds.length;
+      sc.classList.toggle('active', savedIds.length > 0);
+      pc.textContent = passes.length;
+      pc.classList.toggle('active', passes.length > 0);
+      document.getElementById('totalListingsStat').textContent = listings.length;
     }
 
-    /* ============================================================
-       FILTER & SORT LOGIC
-       ============================================================ */
-    function getFilteredListings() {
+    function getFiltered() {
       const q = state.search.trim().toLowerCase();
-
-      let result = listings.filter(item => {
-        if (state.category !== 'All' && item.category !== state.category) return false;
-
-        if (state.quickDeal === 'Urgent' && !item.urgent) return false;
-        if (state.quickDeal && state.quickDeal !== 'Urgent' && item.dealType !== state.quickDeal) return false;
-
-        if (state.dealTypes.size > 0 && !state.dealTypes.has(item.dealType)) return false;
+      let list = listings.filter(item => {
+        if (state.cohort !== 'All' && item.cohortKey !== state.cohort) return false;
+        if (state.category !== 'All Gear' && item.category !== state.category) return false;
+        if (state.dealType !== 'All' && item.dealType !== state.dealType) return false;
+        if (item.price > state.maxPrice) return false;
+        if (state.urgentOnly && !item.urgent) return false;
         if (state.conditions.size > 0 && !state.conditions.has(item.condition)) return false;
         if (state.zones.size > 0 && !state.zones.has(item.zone)) return false;
-        if (item.price > state.maxPrice) return false;
-
         if (q) {
-          const haystack = `${item.title} ${item.category} ${item.dealType} ${item.zone} ${item.seller} ${item.dept} ${item.desc}`.toLowerCase();
-          if (!haystack.includes(q)) return false;
+          const hay = `${item.title} ${item.category} ${item.cohort} ${item.seller} ${item.zone} ${item.desc}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      if (state.sort === 'price-asc') {
-        result.sort((a, b) => a.price - b.price);
-      } else if (state.sort === 'price-desc') {
-        result.sort((a, b) => b.price - a.price);
-      } else if (state.sort === 'urgent') {
-        result.sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || b.createdAt - a.createdAt);
-      } else {
-        result.sort((a, b) => b.createdAt - a.createdAt);
-      }
-
-      return result;
-    }
-
-    /* ============================================================
-       RENDER PRODUCT GRID
-       ============================================================ */
-    function getCardBadgeHTML(item) {
-      if (item.urgent) return `<span class="card-badge urgent">URGENT</span>`;
-      if (item.dealType === 'Rent') return `<span class="card-badge rent">RENT</span>`;
-      if (item.dealType === 'Swap') return `<span class="card-badge swap">SWAP</span>`;
-      if (item.dealType === 'Micro-Service') return `<span class="card-badge service">SERVICE</span>`;
-      return '';
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'urgent') list.sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0));
+      return list;
     }
 
     function renderGrid() {
       const grid = document.getElementById('productGrid');
-      const countEl = document.getElementById('resultsCount');
-      const items = getFilteredListings();
-
-      countEl.innerHTML = `Showing <strong>${items.length}</strong> ${items.length === 1 ? 'listing' : 'listings'}`;
+      const items = getFiltered();
+      document.getElementById('resultsText').innerHTML = `Showing <b>${items.length}</b> CS ${items.length === 1 ? 'listing' : 'listings'}`;
 
       if (items.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <h3>No matching campus listings</h3>
-            <p>Try widening your price range, clearing filters, or searching another keyword.</p>
-            <button type="button" class="btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+            <h3 style="font-family:var(--font-display); font-size:17px; margin-bottom:6px;">No matching CS gear found</h3>
+            <p style="font-size:13px; color:var(--ink-muted); margin-bottom:14px;">Try resetting your filters or switching cohorts.</p>
+            <button type="button" class="btn-primary" onclick="resetAllFilters()">Reset Filters</button>
           </div>
         `;
         return;
@@ -2419,37 +2249,38 @@
 
       grid.innerHTML = items.map(item => {
         const isSaved = savedIds.includes(item.id);
-        const isBooked = handoffs.some(h => h.itemId === item.id && h.status !== 'completed');
         const safeTitle = item.title.replace(/'/g, "\\'");
-        const safeCat = item.category.replace(/'/g, "\\'");
         const safePrice = item.priceLabel.replace(/'/g, "\\'");
-
         return `
           <article class="product-card" data-id="${item.id}">
             <div class="card-media">
-              <img
-                src="${item.img}"
-                alt="${item.title}"
-                loading="lazy"
-                onerror="handleImgError(this, '${safeTitle}', '${safeCat}', '${safePrice}')"
-              >
-              ${getCardBadgeHTML(item)}
-              <button type="button" class="save-btn ${isSaved ? 'saved' : ''}" data-save-id="${item.id}" aria-label="Save item">
-                <svg viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                </svg>
+              <img src="${item.img}" alt="${item.title}" loading="lazy"
+                   onerror="handleImgError(this, '${item.svgType || 'code'}', '${safeTitle}', '${safePrice}')">
+              <div class="card-top-badges">
+                ${item.urgent ? '<span class="glass-pill urgent">Urgent Drop</span>' : ''}
+                <span class="glass-pill">${item.dealType}</span>
+              </div>
+              <button type="button" class="heart-btn ${isSaved ? 'saved' : ''}" data-save="${item.id}" aria-label="Save">
+                <svg viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.75"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
               </button>
+              <div class="card-hover-bar">
+                <button type="button" class="hover-action-btn inspect" data-action="inspect" data-id="${item.id}">Quick Inspect</button>
+                <button type="button" class="hover-action-btn book" data-action="book" data-id="${item.id}">Book Handoff</button>
+              </div>
             </div>
-            <div class="card-info">
+            <div class="card-body">
               <div class="card-price-row">
                 <span class="card-price">${item.priceLabel}</span>
-                ${isBooked ? `<span class="card-booked-tag">Booked</span>` : ''}
+                <span class="card-cond">${item.condition}</span>
               </div>
               <h3 class="card-title">${item.title}</h3>
-              <div class="card-meta">${item.condition} · ${item.zone}</div>
-              <div class="card-seller">
-                <span class="verified-dot"></span>
-                <span>${item.seller} · ${item.dept}</span>
+              <div class="card-footer">
+                <div class="seller-inline">
+                  <span class="verified-dot" title="Verified .edu"></span>
+                  <span class="seller-name">${item.seller}</span>
+                  <span class="cohort-tag">${item.cohort}</span>
+                </div>
+                <span class="zone-label">${item.zone}</span>
               </div>
             </div>
           </article>
@@ -2458,533 +2289,393 @@
 
       grid.querySelectorAll('.product-card').forEach(card => {
         card.addEventListener('click', (e) => {
-          const saveBtn = e.target.closest('.save-btn');
+          const saveBtn = e.target.closest('[data-save]');
           if (saveBtn) {
             e.stopPropagation();
-            toggleSave(saveBtn.dataset.saveId);
+            toggleSave(saveBtn.dataset.save);
             return;
           }
-          openDetailModal(card.dataset.id);
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            openInspector(actionBtn.dataset.id, actionBtn.dataset.action === 'book' ? 'handoff' : 'handoff');
+            return;
+          }
+          openInspector(card.dataset.id, 'handoff');
         });
       });
     }
 
-    /* ============================================================
-       SAVE / WISHLIST LOGIC
-       ============================================================ */
     function toggleSave(id) {
       const idx = savedIds.indexOf(id);
-      if (idx === -1) {
-        savedIds.push(id);
-        showToast('Saved to your campus wishlist');
-      } else {
-        savedIds.splice(idx, 1);
-        showToast('Removed from saved items');
-      }
-      persistAll();
-      updateHeaderBadges();
+      if (idx === -1) { savedIds.push(id); showToast('Saved to wishlist'); }
+      else { savedIds.splice(idx, 1); showToast('Removed from saved'); }
+      saveAll();
+      updateBadges();
       renderGrid();
-      if (state.activeItemId === id) updateDetailSaveBtn(id);
       if (document.getElementById('savedDrawer').classList.contains('open')) renderSavedDrawer();
     }
 
-    function updateDetailSaveBtn(id) {
-      const btn = document.getElementById('detailSaveBtn');
-      const isSaved = savedIds.includes(id);
-      btn.textContent = isSaved ? 'Saved' : 'Save';
-      btn.style.color = isSaved ? 'var(--accent-urgent)' : 'var(--ink)';
-    }
-
     /* ============================================================
-       SPLIT-PANE PRODUCT DETAIL MODAL
+       PRODUCT INSPECTOR MODAL, CHAT & DIGITAL PASS
        ============================================================ */
-    function openDetailModal(id) {
+    function openInspector(id, defaultTab = 'handoff') {
       const item = listings.find(l => l.id === id);
       if (!item) return;
       state.activeItemId = id;
 
-      const imgEl = document.getElementById('detailImg');
-      imgEl.onerror = () => handleImgError(imgEl, item.title, item.category, item.priceLabel);
+      const imgEl = document.getElementById('inspImg');
+      imgEl.onerror = () => handleImgError(imgEl, item.svgType || 'code', item.title, item.priceLabel);
       imgEl.src = item.img;
       imgEl.alt = item.title;
 
-      const metaEl = document.getElementById('detailTopMeta');
-      metaEl.innerHTML = `
-        <span class="detail-tag">${item.dealType}</span>
-        ${item.urgent ? `<span class="detail-tag urgent">Urgent Drop</span>` : ''}
+      document.getElementById('inspSpecs').innerHTML = (item.specs || [item.condition, item.category]).map(s => `<span class="spec-chip">${s}</span>`).join('');
+      document.getElementById('inspTrust').innerHTML = (item.badges || ['Verified .edu']).map(b => `<span class="trust-chip">${b}</span>`).join('');
+
+      document.getElementById('inspBadges').innerHTML = `
+        <span class="glass-pill">${item.dealType}</span>
+        <span class="glass-pill">${item.cohort}</span>
+        ${item.urgent ? '<span class="glass-pill urgent">Urgent Drop</span>' : ''}
       `;
+      document.getElementById('inspTitle').textContent = item.title;
+      document.getElementById('inspPrice').textContent = item.priceLabel;
+      document.getElementById('inspSellerMeta').textContent = `${item.seller} · ${item.zone}`;
+      document.getElementById('inspDesc').textContent = item.desc;
+      document.getElementById('bookZone').value = item.zone;
 
-      document.getElementById('detailTitle').textContent = item.title;
-      document.getElementById('detailPrice').textContent = item.priceLabel;
-      document.getElementById('detailCondition').textContent = item.condition;
-      document.getElementById('detailZone').textContent = item.zone;
-      document.getElementById('detailCategory').textContent = item.category;
-      document.getElementById('detailDesc').textContent = item.desc;
-
-      const initials = item.seller.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('detailSellerInitials').textContent = initials;
-      document.getElementById('detailSellerName').textContent = `${item.seller} · ${item.dept}`;
-
-      document.getElementById('detailTrustBadges').innerHTML = (item.badges || ['Verified Student']).map(b =>
-        `<span class="trust-badge">${b}</span>`
-      ).join('');
-
-      updateDetailSaveBtn(id);
-      document.getElementById('bookingZone').value = item.zone;
-      document.getElementById('bookingNote').value = '';
-
-      // Check if already booked
-      const existingBooking = handoffs.find(h => h.itemId === id && h.status !== 'completed');
+      // Existing pass check
+      const existingPass = passes.find(p => p.itemId === id);
       const formEl = document.getElementById('handoffForm');
-      const confirmedBox = document.getElementById('handoffConfirmedBox');
-      if (existingBooking) {
+      const passWrap = document.getElementById('passOutputWrap');
+      if (existingPass) {
         formEl.style.display = 'none';
-        confirmedBox.style.display = 'flex';
-        document.getElementById('confirmedPinDisplay').textContent = `PIN ${existingBooking.pin}`;
-        document.getElementById('confirmedSummary').textContent = `${existingBooking.zone} · ${existingBooking.timeSlot}`;
+        passWrap.style.display = 'block';
+        passWrap.innerHTML = renderPassCardHTML(existingPass);
       } else {
         formEl.style.display = 'flex';
-        confirmedBox.style.display = 'none';
+        passWrap.style.display = 'none';
       }
 
-      // Initialize Chat
-      if (!state.chatHistory[id]) {
-        state.chatHistory[id] = [
-          { sender: 'seller', text: `Hey! Still available. I can meet at ${item.zone} between classes.` }
-        ];
+      // Chat init
+      if (!state.chats[id]) {
+        state.chats[id] = [{ sender: 'seller', text: `Hey! ${item.title.split(' ')[0]} is still available. Can test it at ${item.zone} between classes.` }];
       }
       renderChat(item);
-      switchDetailTab('handoff');
-      document.getElementById('detailOverlay').classList.add('open');
+      switchTab(defaultTab);
+      document.getElementById('inspectorOverlay').classList.add('open');
     }
 
-    function switchDetailTab(tabName) {
-      document.querySelectorAll('.action-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      document.getElementById('tabHandoff').classList.toggle('active', tabName === 'handoff');
-      document.getElementById('tabChat').classList.toggle('active', tabName === 'chat');
+    function renderPassCardHTML(p) {
+      return `
+        <div class="pass-card">
+          <div class="pass-qr">${makeQRCodeSVG(p.pin + p.id)}</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-family:var(--font-mono); font-size:10px; font-weight:700; color:var(--accent-green); text-transform:uppercase;">Campus Handoff Pass</div>
+            <div class="pass-pin">PIN ${p.pin}</div>
+            <div style="font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
+            <div style="font-size:11.5px; color:var(--ink-muted);">${p.zone} &bull; ${p.slot}</div>
+            <div style="font-size:11px; color:var(--ink-subtle); margin-top:2px;">Buyer: ${p.buyer} &bull; Seller: ${p.seller}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.modal-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('panelHandoff').classList.toggle('active', tab === 'handoff');
+      document.getElementById('panelChat').classList.toggle('active', tab === 'chat');
     }
 
     function renderChat(item) {
-      const box = document.getElementById('chatMessages');
-      const msgs = state.chatHistory[item.id] || [];
-      box.innerHTML = msgs.map(m => `<div class="chat-msg ${m.sender}">${m.text}</div>`).join('');
-      box.scrollTop = box.scrollHeight;
+      const log = document.getElementById('chatLog');
+      log.innerHTML = (state.chats[item.id] || []).map(m => `<div class="chat-bubble ${m.sender}">${m.text}</div>`).join('');
+      log.scrollTop = log.scrollHeight;
 
-      const offerPrice = item.price > 400 ? Math.round((item.price * 0.85) / 50) * 50 : item.price;
-      const chips = item.price > 0
-        ? [
-            `Can you do Rs. ${offerPrice.toLocaleString()} at ${item.zone}?`,
-            `Is this still available today?`,
-            `Can I inspect it during 1:15 PM lunch?`
-          ]
-        : [
-            `Open to swapping for a power bank?`,
-            `Can we meet at ${item.zone} today?`
-          ];
-
-      const chipWrap = document.getElementById('quickOfferChips');
-      chipWrap.innerHTML = chips.map(c => `<button type="button" class="offer-chip">${c}</button>`).join('');
-      chipWrap.querySelectorAll('.offer-chip').forEach(btn => {
-        btn.addEventListener('click', () => sendChatMessage(item, btn.textContent));
+      const disc = Math.round((item.price * 0.9) / 50) * 50;
+      const offers = [
+        `Offer -10% (Rs. ${disc.toLocaleString()})`,
+        'Swap?',
+        `Meet at ${item.zone}?`
+      ];
+      const wrap = document.getElementById('quickOffers');
+      wrap.innerHTML = offers.map(o => `<button type="button" class="offer-btn">${o}</button>`).join('');
+      wrap.querySelectorAll('.offer-btn').forEach(btn => {
+        btn.addEventListener('click', () => sendMessage(item, btn.textContent));
       });
     }
 
-    function sendChatMessage(item, text) {
+    function sendMessage(item, text) {
       const clean = text.trim();
       if (!clean) return;
-      state.chatHistory[item.id].push({ sender: 'buyer', text: clean });
+      state.chats[item.id].push({ sender: 'buyer', text: clean });
       renderChat(item);
+      showToast('Offer sent to ' + item.seller);
 
       setTimeout(() => {
-        const reply = clean.toLowerCase().includes('rs.')
-          ? `Works for me if you can pick it up at ${item.zone} today! Book the handoff tab to lock it in.`
-          : `Yes! I'm free at 1:15 PM lunch break near ${item.zone}. Go ahead and book the handoff.`;
-        state.chatHistory[item.id].push({ sender: 'seller', text: reply });
+        let reply = `Sounds good! I'm free at 1:00 PM near ${item.zone} right after my DSA lecture.`;
+        if (clean.includes('-10%')) reply = `Fair offer for a fellow CS student! Lock in the Handoff Pass at ${item.zone} and it's yours.`;
+        else if (clean.includes('Swap')) reply = `Depends—got a decent USB-C hub, Arduino sensors, or mechanical keycaps to trade?`;
+        state.chats[item.id].push({ sender: 'seller', text: reply });
         if (state.activeItemId === item.id) renderChat(item);
       }, 650);
     }
 
     /* ============================================================
-       HANDOFF BOOKING SUBMISSION
-       ============================================================ */
-    document.getElementById('handoffForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const item = listings.find(l => l.id === state.activeItemId);
-      if (!item) return;
-
-      const zone = document.getElementById('bookingZone').value;
-      const timeSlot = document.getElementById('bookingTime').value;
-      const note = document.getElementById('bookingNote').value.trim();
-      const pin = String(Math.floor(1000 + Math.random() * 9000));
-
-      const booking = {
-        id: 'ho-' + Date.now(),
-        itemId: item.id,
-        title: item.title,
-        priceLabel: item.priceLabel,
-        seller: `${item.seller} · ${item.dept}`,
-        zone,
-        timeSlot,
-        note,
-        pin,
-        status: 'confirmed'
-      };
-
-      handoffs.unshift(booking);
-      persistAll();
-      updateHeaderBadges();
-      renderGrid();
-
-      document.getElementById('handoffForm').style.display = 'none';
-      document.getElementById('handoffConfirmedBox').style.display = 'flex';
-      document.getElementById('confirmedPinDisplay').textContent = `PIN ${pin}`;
-      document.getElementById('confirmedSummary').textContent = `${zone} · ${timeSlot}`;
-      showToast(`Handoff booked! PIN ${pin}`);
-    });
-
-    /* ============================================================
-       SELL ITEM MODAL & IMAGE UPLOAD
-       ============================================================ */
-    document.getElementById('sellPhoto').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) {
-        state.uploadedImgData = null;
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.uploadedImgData = ev.target.result;
-        document.getElementById('uploadPreviewBox').innerHTML = `<img src="${state.uploadedImgData}" alt="Preview">`;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('sellForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('sellTitle').value.trim();
-      const dealType = document.getElementById('sellDealType').value;
-      const category = document.getElementById('sellCategory').value;
-      const rawPrice = Number(document.getElementById('sellPrice').value) || 0;
-      const condition = document.getElementById('sellCondition').value;
-      const zone = document.getElementById('sellZone').value;
-      const sellerRaw = document.getElementById('sellSeller').value.trim();
-      const urgent = document.getElementById('sellUrgent').checked;
-      const desc = document.getElementById('sellDesc').value.trim() || 'Listed by a verified campus student for on-campus handoff.';
-
-      let priceLabel = `Rs. ${rawPrice.toLocaleString()}`;
-      if (dealType === 'Swap' || rawPrice === 0) priceLabel = 'SWAP';
-      else if (dealType === 'Rent') priceLabel = `Rs. ${rawPrice.toLocaleString()}/day`;
-
-      const [sellerName, dept] = sellerRaw.includes('·')
-        ? sellerRaw.split('·').map(s => s.trim())
-        : [sellerRaw || 'Student', 'Verified'];
-
-      const newItem = {
-        id: 'ck-' + Date.now(),
-        title,
-        category,
-        dealType,
-        price: dealType === 'Swap' ? 0 : rawPrice,
-        priceLabel,
-        condition,
-        zone,
-        urgent,
-        seller: sellerName,
-        dept: dept || 'Verified',
-        badges: ['Verified .edu', 'New Seller'],
-        desc,
-        img: state.uploadedImgData || makeStudioFallback(title, category, priceLabel),
-        createdAt: Math.floor(Date.now() / 1000)
-      };
-
-      listings.unshift(newItem);
-      persistAll();
-      document.getElementById('sellOverlay').classList.remove('open');
-      document.getElementById('sellForm').reset();
-      state.uploadedImgData = null;
-      document.getElementById('uploadPreviewBox').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`;
-
-      resetAllFilters();
-      showToast('Listing published live on CampusKart');
-    });
-
-    /* ============================================================
-       DRAWERS: SAVED ITEMS & MY HANDOFFS
+       DRAWERS: SAVED & MY PASSES
        ============================================================ */
     function renderSavedDrawer() {
       const body = document.getElementById('savedDrawerBody');
       const items = listings.filter(l => savedIds.includes(l.id));
-
-      if (items.length === 0) {
-        body.innerHTML = `<p style="font-size:13px; color:var(--ink-muted); padding:24px 0; text-align:center;">No saved items yet. Tap the heart icon on any listing to save it here.</p>`;
+      if (!items.length) {
+        body.innerHTML = '<p style="font-size:13px; color:var(--ink-muted); text-align:center; padding:28px 0;">No saved gear yet.</p>';
         return;
       }
-
       body.innerHTML = items.map(item => `
-        <div class="drawer-item">
-          <img class="drawer-thumb" src="${item.img}" alt="${item.title}" onerror="handleImgError(this, '${item.title.replace(/'/g, "\\'")}', '${item.category}', '${item.priceLabel}')">
-          <div class="drawer-item-info">
-            <div style="font-family:var(--font-mono); font-size:13px; font-weight:700;">${item.priceLabel}</div>
+        <div style="display:flex; gap:12px; padding:12px; border:1px solid var(--border); border-radius:8px;">
+          <img src="${item.img}" alt="${item.title}" style="width:68px; height:52px; object-fit:cover; border-radius:5px;"
+               onerror="handleImgError(this, '${item.svgType || 'code'}', '${item.title.replace(/'/g, "\\'")}', '${item.priceLabel}')">
+          <div style="flex:1; min-width:0;">
+            <div style="font-family:var(--font-mono); font-size:12.5px; font-weight:700;">${item.priceLabel}</div>
             <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.title}</div>
-            <div style="font-size:11.5px; color:var(--ink-muted);">${item.zone}</div>
-            <div style="display:flex; gap:8px; margin-top:4px;">
-              <button type="button" class="btn-primary" style="height:28px; padding:0 10px; font-size:11.5px;" onclick="closeDrawer('savedDrawer'); openDetailModal('${item.id}')">View</button>
-              <button type="button" class="btn-secondary" style="height:28px; padding:0 10px; font-size:11.5px;" onclick="toggleSave('${item.id}')">Remove</button>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn-primary" style="height:26px; padding:0 10px; font-size:11.5px;" onclick="closeDrawer('savedDrawer'); openInspector('${item.id}')">Inspect</button>
+              <button type="button" class="btn-secondary" style="height:26px; padding:0 10px; font-size:11.5px;" onclick="toggleSave('${item.id}')">Remove</button>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    function renderHandoffsDrawer() {
-      const body = document.getElementById('handoffsDrawerBody');
-      if (handoffs.length === 0) {
-        body.innerHTML = `<p style="font-size:13px; color:var(--ink-muted); padding:24px 0; text-align:center;">No handoffs booked yet. Open any listing and book a Rs. 0 campus meetup.</p>`;
+    function renderPassesDrawer() {
+      const body = document.getElementById('passesDrawerBody');
+      if (!passes.length) {
+        body.innerHTML = '<p style="font-size:13px; color:var(--ink-muted); text-align:center; padding:28px 0;">No Handoff Passes yet. Open any item to book a Rs. 0 campus meetup.</p>';
         return;
       }
-
-      body.innerHTML = handoffs.map(h => `
-        <div class="handoff-card ${h.status === 'completed' ? 'completed' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:${h.status === 'completed' ? 'var(--ink-muted)' : 'var(--accent-verified)'}; text-transform:uppercase;">
-              ${h.status === 'completed' ? 'Handed Off' : 'Confirmed Meetup'}
-            </span>
-            <span style="font-family:var(--font-mono); font-size:12px; font-weight:700;">${h.priceLabel}</span>
-          </div>
-          <div style="font-size:13.5px; font-weight:700;">${h.title}</div>
-          <div style="font-size:12px; color:var(--ink-muted);">${h.zone} · ${h.timeSlot} · ${h.seller}</div>
-          <div class="handoff-pin-row">
-            <span style="font-size:11.5px; color:var(--ink-muted);">Handoff PIN</span>
-            <span style="font-family:var(--font-mono); font-size:16px; font-weight:700; letter-spacing:0.12em;">${h.pin}</span>
-          </div>
-          ${h.status !== 'completed' ? `
-            <div style="display:flex; gap:8px; margin-top:4px;">
-              <button type="button" class="btn-primary" style="flex:1; height:32px; font-size:12px;" onclick="completeHandoff('${h.id}')">Mark Handed Off</button>
-              <button type="button" class="btn-secondary" style="height:32px; font-size:12px;" onclick="cancelHandoff('${h.id}')">Cancel</button>
-            </div>
-          ` : ''}
-        </div>
-      `).join('');
+      body.innerHTML = passes.map(p => renderPassCardHTML(p)).join('');
     }
 
-    window.completeHandoff = function(id) {
-      const h = handoffs.find(x => x.id === id);
-      if (h) h.status = 'completed';
-      persistAll();
-      updateHeaderBadges();
-      renderHandoffsDrawer();
-      renderGrid();
-      showToast('Marked as handed off');
-    };
+    window.closeDrawer = function(id) { document.getElementById(id).classList.remove('open'); };
 
-    window.cancelHandoff = function(id) {
-      handoffs = handoffs.filter(x => x.id !== id);
-      persistAll();
-      updateHeaderBadges();
-      renderHandoffsDrawer();
-      renderGrid();
-      showToast('Handoff booking cancelled');
-    };
-
-    window.closeDrawer = function(id) {
-      document.getElementById(id).classList.remove('open');
-    };
-
-    /* ============================================================
-       FILTER EVENTS & RESET
-       ============================================================ */
     window.resetAllFilters = function() {
-      state.category = 'All';
       state.search = '';
-      state.quickDeal = null;
-      state.dealTypes.clear();
+      state.cohort = 'All';
+      state.category = 'All Gear';
+      state.dealType = 'All';
+      state.maxPrice = 40000;
       state.conditions.clear();
       state.zones.clear();
-      state.maxPrice = 10000;
-      state.sort = 'newest';
+      state.urgentOnly = false;
+      state.sort = 'featured';
 
       document.getElementById('desktopSearch').value = '';
       document.getElementById('mobileSearch').value = '';
-      document.getElementById('clearDesktopSearch').classList.remove('visible');
-      document.getElementById('priceSlider').value = 10000;
-      document.getElementById('priceReadout').textContent = 'Rs. 10,000';
-      document.getElementById('sortSelect').value = 'newest';
-      document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
-      document.querySelectorAll('.quick-pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('maxPriceSlider').value = 40000;
+      document.getElementById('maxPriceLabel').textContent = 'Rs. 40,000';
+      document.getElementById('sortSelect').value = 'featured';
+      document.getElementById('urgentOnlyCheck').checked = false;
+      document.querySelectorAll('#filterSidebar input[type="checkbox"]').forEach(c => c.checked = false);
+      document.querySelectorAll('.cohort-pill').forEach(p => p.classList.toggle('active', p.dataset.cohort === 'All'));
+      document.querySelectorAll('.deal-btn').forEach(b => b.classList.toggle('active', b.dataset.deal === 'All'));
 
       renderCategoryTabs();
       renderGrid();
     };
 
-    function bindFilterEvents() {
-      // Search inputs
-      const dSearch = document.getElementById('desktopSearch');
-      const mSearch = document.getElementById('mobileSearch');
-      const clearBtn = document.getElementById('clearDesktopSearch');
+    /* ============================================================
+       EVENT BINDINGS
+       ============================================================ */
+    window.onload = function() {
+      applyTheme(localStorage.getItem(KEYS.theme) || 'light');
+      renderCategoryTabs();
+      updateBadges();
+      renderGrid();
 
-      const onSearch = (val) => {
-        state.search = val;
-        dSearch.value = val;
-        mSearch.value = val;
-        clearBtn.classList.toggle('visible', val.length > 0);
+      // '/' keyboard shortcut for search
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          document.getElementById('desktopSearch').focus();
+        }
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? 'Dev Dark Mode enabled' : 'Editorial Light Mode enabled');
+      });
+
+      // Search
+      const handleSearch = (v) => {
+        state.search = v;
+        document.getElementById('desktopSearch').value = v;
+        document.getElementById('mobileSearch').value = v;
         renderGrid();
       };
+      document.getElementById('desktopSearch').addEventListener('input', e => handleSearch(e.target.value));
+      document.getElementById('mobileSearch').addEventListener('input', e => handleSearch(e.target.value));
 
-      dSearch.addEventListener('input', e => onSearch(e.target.value));
-      mSearch.addEventListener('input', e => onSearch(e.target.value));
-      clearBtn.addEventListener('click', () => onSearch(''));
-
-      // Quick Pills
-      document.querySelectorAll('.quick-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-          const val = pill.dataset.quick;
-          if (state.quickDeal === val) {
-            state.quickDeal = null;
-            pill.classList.remove('active');
-          } else {
-            state.quickDeal = val;
-            document.querySelectorAll('.quick-pill').forEach(p => p.classList.remove('active'));
-            pill.classList.add('active');
-          }
+      // Cohorts
+      document.querySelectorAll('.cohort-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cohort = btn.dataset.cohort;
+          document.querySelectorAll('.cohort-pill').forEach(b => b.classList.toggle('active', b === btn));
           renderGrid();
         });
       });
 
-      // Sidebar Checkboxes
-      document.querySelectorAll('input[name="dealType"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          cb.checked ? state.dealTypes.add(cb.value) : state.dealTypes.delete(cb.value);
+      // Deal segment
+      document.querySelectorAll('.deal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dealType = btn.dataset.deal;
+          document.querySelectorAll('.deal-btn').forEach(b => b.classList.toggle('active', b === btn));
           renderGrid();
         });
       });
 
-      document.querySelectorAll('input[name="condition"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          cb.checked ? state.conditions.add(cb.value) : state.conditions.delete(cb.value);
-          renderGrid();
-        });
-      });
-
-      document.querySelectorAll('input[name="zone"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          cb.checked ? state.zones.add(cb.value) : state.zones.delete(cb.value);
-          renderGrid();
-        });
-      });
-
-      // Price Slider
-      document.getElementById('priceSlider').addEventListener('input', (e) => {
+      // Sidebar controls
+      document.getElementById('maxPriceSlider').addEventListener('input', e => {
         state.maxPrice = Number(e.target.value);
-        document.getElementById('priceReadout').textContent = `Rs. ${state.maxPrice.toLocaleString()}`;
+        document.getElementById('maxPriceLabel').textContent = `Rs. ${state.maxPrice.toLocaleString()}`;
         renderGrid();
       });
-
-      // Sort
-      document.getElementById('sortSelect').addEventListener('change', (e) => {
+      document.querySelectorAll('input[name="condition"]').forEach(cb => cb.addEventListener('change', () => {
+        cb.checked ? state.conditions.add(cb.value) : state.conditions.delete(cb.value);
+        renderGrid();
+      }));
+      document.querySelectorAll('input[name="zone"]').forEach(cb => cb.addEventListener('change', () => {
+        cb.checked ? state.zones.add(cb.value) : state.zones.delete(cb.value);
+        renderGrid();
+      }));
+      document.getElementById('urgentOnlyCheck').addEventListener('change', e => {
+        state.urgentOnly = e.target.checked;
+        renderGrid();
+      });
+      document.getElementById('sortSelect').addEventListener('change', e => {
         state.sort = e.target.value;
         renderGrid();
       });
-
       document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
 
-      // Mobile Filter Drawer (moves sidebar controls smoothly on mobile)
-      document.getElementById('openMobileFiltersBtn').addEventListener('click', () => {
-        const sidebar = document.getElementById('desktopFilterSidebar');
-        const mobileBody = document.getElementById('mobileFilterBody');
-        if (!mobileBody.contains(sidebar)) {
-          sidebar.style.display = 'flex';
-          sidebar.style.position = 'static';
-          sidebar.style.borderRight = 'none';
-          sidebar.style.paddingRight = '0';
-          mobileBody.appendChild(sidebar);
-        }
-        document.getElementById('mobileFilterDrawer').classList.add('open');
-      });
+      // Modal tabs & forms
+      document.querySelectorAll('.modal-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-      // Detail Modal Tabs & Chat
-      document.querySelectorAll('.action-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchDetailTab(btn.dataset.tab));
-      });
-
-      document.getElementById('detailSaveBtn').addEventListener('click', () => {
-        if (state.activeItemId) toggleSave(state.activeItemId);
+      document.getElementById('handoffForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const item = listings.find(l => l.id === state.activeItemId);
+        if (!item) return;
+        const pass = {
+          id: 'p-' + Date.now(),
+          itemId: item.id,
+          title: item.title,
+          seller: `${item.seller} (${item.cohort})`,
+          buyer: document.getElementById('bookBuyer').value.trim(),
+          zone: document.getElementById('bookZone').value,
+          slot: document.getElementById('bookSlot').value,
+          pin: String(Math.floor(1000 + Math.random() * 9000))
+        };
+        passes.unshift(pass);
+        saveAll();
+        updateBadges();
+        document.getElementById('handoffForm').style.display = 'none';
+        const wrap = document.getElementById('passOutputWrap');
+        wrap.style.display = 'block';
+        wrap.innerHTML = renderPassCardHTML(pass);
+        showToast(`Pass Generated — PIN ${pass.pin}`);
       });
 
       document.getElementById('chatForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const input = document.getElementById('chatInput');
+        const inp = document.getElementById('chatInput');
         const item = listings.find(l => l.id === state.activeItemId);
-        if (item && input.value.trim()) {
-          sendChatMessage(item, input.value);
-          input.value = '';
-        }
+        if (item && inp.value.trim()) { sendMessage(item, inp.value); inp.value = ''; }
       });
 
-      // Modal & Drawer Triggers
-      document.getElementById('closeDetailBtn').addEventListener('click', () => {
-        document.getElementById('detailOverlay').classList.remove('open');
-      });
-      document.getElementById('detailOverlay').addEventListener('click', (e) => {
-        if (e.target.id === 'detailOverlay') e.target.classList.remove('open');
-      });
-
-      const openSell = (e) => {
-        if (e) e.preventDefault();
-        document.getElementById('sellOverlay').classList.add('open');
+      // Sell Gear file upload + drag & drop
+      const handleFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.uploadedDataUrl = ev.target.result;
+          document.getElementById('dropPreview').innerHTML = `<img src="${state.uploadedDataUrl}" alt="Preview">`;
+        };
+        reader.readAsDataURL(file);
       };
+      document.getElementById('sellFileInput').addEventListener('change', e => handleFile(e.target.files[0]));
+      const dz = document.getElementById('dropzone');
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); });
+
+      document.getElementById('sellForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('sellTitle').value.trim();
+        const category = document.getElementById('sellCategory').value;
+        const dealType = document.getElementById('sellDeal').value;
+        const price = Number(document.getElementById('sellPrice').value) || 0;
+        const condition = document.getElementById('sellCondition').value;
+        const cohort = document.getElementById('sellCohort').value;
+        const zone = document.getElementById('sellZone').value;
+        const seller = document.getElementById('sellSeller').value.trim();
+        const urgent = document.getElementById('sellUrgent').checked;
+
+        let priceLabel = `Rs. ${price.toLocaleString()}`;
+        if (dealType === 'Rent') priceLabel += '/wk';
+        if (dealType === 'Service') priceLabel += '/hr';
+
+        const newItem = {
+          id: 'cs-' + Date.now(),
+          title,
+          price,
+          priceLabel,
+          dealType,
+          category,
+          cohort,
+          cohortKey: cohort.split(' ')[0],
+          condition,
+          zone,
+          urgent,
+          seller,
+          svgType: 'code',
+          specs: [condition, category, 'Verified .edu'],
+          badges: ['Verified .edu', 'New Listing'],
+          desc: `Listed by ${seller} (${cohort}) for safe on-campus handoff at ${zone}.`,
+          img: state.uploadedDataUrl || makeHardwareSVG('code', title, priceLabel)
+        };
+
+        listings.unshift(newItem);
+        saveAll();
+        updateBadges();
+        document.getElementById('sellOverlay').classList.remove('open');
+        document.getElementById('sellForm').reset();
+        state.uploadedDataUrl = null;
+        resetAllFilters();
+        showToast('Listing published live!');
+      });
+
+      // Open/Close Modals & Drawers
+      document.getElementById('closeInspectorBtn').addEventListener('click', () => document.getElementById('inspectorOverlay').classList.remove('open'));
+      document.getElementById('inspectorOverlay').addEventListener('click', e => { if (e.target.id === 'inspectorOverlay') e.target.classList.remove('open'); });
+
+      const openSell = (e) => { if (e) e.preventDefault(); document.getElementById('sellOverlay').classList.add('open'); };
       document.getElementById('openSellBtn').addEventListener('click', openSell);
       document.getElementById('footerSellLink').addEventListener('click', openSell);
-      document.getElementById('closeSellBtn').addEventListener('click', () => {
-        document.getElementById('sellOverlay').classList.remove('open');
-      });
-      document.getElementById('sellOverlay').addEventListener('click', (e) => {
-        if (e.target.id === 'sellOverlay') e.target.classList.remove('open');
+      document.getElementById('closeSellBtn').addEventListener('click', () => document.getElementById('sellOverlay').classList.remove('open'));
+      document.getElementById('sellOverlay').addEventListener('click', e => { if (e.target.id === 'sellOverlay') e.target.classList.remove('open'); });
+
+      document.getElementById('openSavedBtn').addEventListener('click', () => { renderSavedDrawer(); document.getElementById('savedDrawer').classList.add('open'); });
+      document.getElementById('openPassesBtn').addEventListener('click', () => { renderPassesDrawer(); document.getElementById('passesDrawer').classList.add('open'); });
+
+      document.getElementById('openMobileFilterBtn').addEventListener('click', () => {
+        const sb = document.getElementById('filterSidebar');
+        const body = document.getElementById('mobileFilterBody');
+        if (!body.contains(sb)) { sb.style.display = 'flex'; sb.style.position = 'static'; body.appendChild(sb); }
+        document.getElementById('mobileFilterDrawer').classList.add('open');
       });
 
-      document.getElementById('openSavedBtn').addEventListener('click', () => {
-        renderSavedDrawer();
-        document.getElementById('savedDrawer').classList.add('open');
-      });
-
-      document.getElementById('openHandoffsBtn').addEventListener('click', () => {
-        renderHandoffsDrawer();
-        document.getElementById('handoffsDrawer').classList.add('open');
-      });
-
-      document.querySelectorAll('[data-close-drawer]').forEach(btn => {
-        btn.addEventListener('click', () => closeDrawer(btn.dataset.closeDrawer));
-      });
-
-      document.querySelectorAll('.drawer-overlay').forEach(ov => {
-        ov.addEventListener('click', (e) => {
-          if (e.target === ov) ov.classList.remove('open');
-        });
-      });
-
-      // Restore sidebar back to desktop grid on resize
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 920) {
-          const sidebar = document.getElementById('desktopFilterSidebar');
-          const workspace = document.querySelector('.workspace');
-          if (workspace.firstElementChild !== sidebar) {
-            sidebar.style.cssText = '';
-            workspace.prepend(sidebar);
-          }
-          closeDrawer('mobileFilterDrawer');
-        }
-      });
-    }
-
-    /* ============================================================
-       INIT
-       ============================================================ */
-    window.onload = function() {
-      renderCategoryTabs();
-      updateHeaderBadges();
-      bindFilterEvents();
-      renderGrid();
+      document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeDrawer(b.dataset.close)));
+      document.querySelectorAll('.drawer-overlay').forEach(ov => ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('open'); }));
     };
   </script>
 </body>
